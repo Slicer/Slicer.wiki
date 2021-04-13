@@ -24,3 +24,4 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
   - [ ] Use VTK oriented image data everywhere
 - Be more friendly to Python users
   - Make it possible to use Slicer features from any Python environment
+-Test 
