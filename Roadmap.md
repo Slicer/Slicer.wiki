@@ -18,10 +18,13 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
 - Reduce and simplify Slicer core source code.
   - Remove rarely used or obsolete features.
     - [ ] Deprecate Annotations module (replaced by Markups, Screen Capture, Scene views)
+    - [ ] Remove MultiVolume module (replaced by Sequences)
     - [ ] Remove Editor module (replaced by Segment Editor)
     - [ ] Remove lightbox view mode (very limited compared to multiple views; replaced by lightbox mode in Screen Capture module)
   - Move non-essential features to extensions.
   - [ ] Use VTK oriented image data everywhere
 - Be more friendly to Python users
   - Make it possible to use Slicer features from any Python environment
-
+- Improve surface modeling
+  - [ ] Create Model Editor module: Similar to Segment Editor, but for models. It will use Dynamic Modeler tool as backend.
+  - [ ] Boolean surface operations: Add vtkbool-based Boolean mesh operations to Dynamic Modeler module. Combine Models module is now available in Sandbox extension as a preview.
