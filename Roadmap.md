@@ -11,20 +11,30 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
 - Improve visual appearance
   - [ ] Utilize VTK's new rendering features (PBR)
   - [ ] Improve markups appearance (anti-aliasing, movable labels, ...)
-  - [ ] :runner: Improve dark mode
+  - [ ] :runner: Improve dark mode (#5135, #5185, #5114)
   - [ ] Improve icons (make their style more consistent, higher resolution)
 - Improve extensions infrastructure
   - [ ] :runner: Upgrade extensions server with more modern and faster backend
 - Reduce and simplify Slicer core source code.
-  - Remove rarely used or obsolete features.
-    - [ ] Deprecate Annotations module (replaced by Markups, Screen Capture, Scene views)
-    - [ ] Remove MultiVolume module (replaced by Sequences)
-    - [ ] Remove Editor module (replaced by Segment Editor)
-    - [ ] Remove lightbox view mode (very limited compared to multiple views; replaced by lightbox mode in Screen Capture module)
+  - Remove rarely used or obsolete features. This reduces maintenance and support workload, giving more time to focus on other features.
+    - Retire Annotations module (replaced by Markups, Screen Capture, Scene views)
+      - [x] Deprecate Annotations module - April 2021
+      - [ ] :runner: Update all Slicer core modules to work with markups module as well
+      - [ ] Update all Slicer core modules to create markups node by default - May 2022
+      - [ ] Hide Annotations module GUI
+      - [ ] Remove Annotations module, convert annotations node to markups node when loading data from file - May 2023
+    - Retire MultiVolume module (replaced by Sequences)
+      - [ ] Implement intensity-time curve plots for multiple volume sequences
+      - [ ] Add utility functions to get 4D volume as a single numpy array and create volume sequence from 4D numpy array
+      - [ ] Create volume sequences by default when importing DICOM data
+      - [ ] Update MultiVolume importer to create volume sequences by default instead of multivolume - July 2021
+      - [ ] Remove MultiVolume explorer module, convert multivolume node to sequence node automatically when loading legacy scene - July 2022
+    - [ ] Remove Editor module (replaced by Segment Editor) - July 2021
+    - [ ] Remove lightbox view mode (very limited compared to multiple views; replaced by lightbox mode in Screen Capture module) - July 2021
   - Move non-essential features to extensions.
   - [ ] Use VTK oriented image data everywhere
 - Be more friendly to Python users
   - Make it possible to use Slicer features from any Python environment
 - Improve surface modeling
-  - [ ] Create Model Editor module: Similar to Segment Editor, but for models. It will use Dynamic Modeler tool as backend.
+  - [ ] Create "Model Editor" module: Similar to Segment Editor, but for models. It will use Dynamic Modeler tool as backend.
   - [ ] Boolean surface operations: Add vtkbool-based Boolean mesh operations to Dynamic Modeler module. Combine Models module is now available in Sandbox extension as a preview.
