@@ -38,3 +38,5 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
 - Improve surface modeling
   - [ ] Create "Model Editor" module: Similar to Segment Editor, but for models. It will use Dynamic Modeler tool as backend.
   - [ ] Boolean surface operations: Add vtkbool-based Boolean mesh operations to Dynamic Modeler module. Combine Models module is now available in Sandbox extension as a preview.
+
+[Slicer5 roadmap](https://www.slicer.org/wiki/Documentation/Labs/Slicer5-roadmap) has many items common with this roadmap. Content of that roadmap and relevant [Slicer Labs pages](https://www.slicer.org/w/index.php?title=Documentation/Labs) will be moved to this wiki.
