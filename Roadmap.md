@@ -25,6 +25,7 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
       - [ ] Remove Annotations module, convert annotations node to markups node when loading data from file - May 2023
     - Retire MultiVolume module (replaced by Sequences)
       - [ ] Implement intensity-time curve plots for multiple volume sequences
+      - [ ] Implement intensity-time curve plots for regions defined by segmentation (https://slicer.readthedocs.io/en/latest/developer_guide/script_repository.html#plot-segments-average-intensity-over-time)
       - [ ] Add utility functions to get 4D volume as a single numpy array and create volume sequence from 4D numpy array
       - [ ] Create volume sequences by default when importing DICOM data
       - [ ] Update MultiVolume importer to create volume sequences by default instead of multivolume - July 2021
