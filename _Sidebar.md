@@ -1,6 +1,5 @@
-**Slicer Github Wiki**
+**[[Home|Slicer Github Wiki]]**
 
-* [[Home]]
 * [[Roadmap]]
 
 **[[Labs]]**

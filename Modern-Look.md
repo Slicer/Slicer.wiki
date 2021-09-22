@@ -1,6 +1,4 @@
-# Modern Look
-
-## Overview
+# Overview
 
 The goal of this Slicer Labs project is to modernize Slicer's graphical user interface that supports:
 1. High-resolution displays
