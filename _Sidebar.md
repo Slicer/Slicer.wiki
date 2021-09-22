@@ -1,4 +1,4 @@
-**[[Home|Slicer Github Wiki]]**
+**[[Slicer Github Wiki|Home]]**
 
 * [[Roadmap]]
 
