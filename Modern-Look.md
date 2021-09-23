@@ -18,7 +18,7 @@ Tested solutions:
 
 If a widget requires setting of a QPixmap then this mechanism does not work automatically, as a QPixmap can only store a single image. In this case, a QIcon can be created and the pixmap can be retrieved by requesting an image of the size of the base image size (first name found). To handle dragging of windows between normal and hi-DPI screens, all the pixmaps would need to be manually replaced. Qt should handle this (QLabel should have a setIcon method instead of just setPixmap), maybe future versions will. Another option would be to use a QPushButton to display bitmaps (with no border, clicking disabled, etc).
 
-Device pixel ratio for the application (on Windows, at least) is determined by which screen the application was started on. Image quality will be optimal on that screen, but if the application is dragged to another screen with a different device pixel ratio then sizes of widgets will be correct but icons appear blurry.
+Device pixel ratio for the application (on Windows, at least) is determined by which screen the application was started on. Image quality will be optimal on that screen, but if the application is dragged to another screen with a different device pixel ratio then sizes of widgets will be correct but icons, text, etc. will appear blurry.
 
 ## Dark and light mode
 
