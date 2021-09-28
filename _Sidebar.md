@@ -5,3 +5,4 @@
 **[[Labs]]**
 
 * [[Modern Look|Modern-Look]]
+* [[Internationalization (I18N)|I18N]]
