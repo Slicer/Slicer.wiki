@@ -44,3 +44,5 @@ The style is maintainable in the long term by using well-defined process for cre
 The application should look similar to most modern desktop and web applications - utilizing simple design elements, with no shadows and gradients.
 
 It is not clear if there is a Qt theme that could helpful for this, or we should customize the color scheme of the theme. Creating and maintaining a custom theme would be probable too much effort and there would be a high risk of rendering issues due to our customizations.
+
+Test
