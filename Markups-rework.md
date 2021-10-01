@@ -1,9 +1,49 @@
 # Main use cases for Markups module
 
+## Landmark Registration
 * Placement of a pre-defined set of landmark fiducial points
 * Placement of two set of corresponding landmark points (not pre-defined, just whichever points I feel can be confidently identified on both volumes) for fiducial registration
+
+## Resampling
 * Defining a curve (MarkupsCurveNode) along which to resample a volume using curved planar reformats. This curve may be created by VMTK, may be resampled, and may be manually modified or programmatically cropped
 * Defining the position and orientation of a rectilinear volume using a MarkupsROINode within which to resample a set of registered image volumes
+
+## Defining Boundaries
 * Defining a MarkupsPlaneNode to be used as a cut plane in Dynamic Modeler
 * Defining a MarkupsROINode as an easily interactive ROI volume which will then be used to convert to a model to convert to a segment to use as a modifier to intersect with another segment (e.g. to keep only the part of the segment which is within the original ROI box)
 (add your use case here)
+
+## Quick Measurements
+Typical Workflow:
+- Markups are created and points placed in one interaction ("Create-and-place".
+- After ending placement interaction, points are occasionally fine tuned by left-click-and-drag points, but usually precision is not critical
+- Markup control points are usually not removed or added after the initial interaction.
+- Since the markup is easy to redo, it makes sense to just recreate from scratch. Right-click to delete markup.
+- Markups may be in the scene only during the session and destroyed on exit, or saved only for generating statistics later but rarely updated at a later point
+- Ideal case is quick to create measurement and easy to navigate without unnecessary options other than those involved with creating various types of measurements
+
+General Goal: To get a quick measurement of the size of a feature in a volume node such as a tumor without creating a segmentation. The volume node can be static or dynamic such as a live stream.
+- Measure length
+  - Measuring principle axes of a feature such as a tumor without segmenting to quickly estimate size.
+    - 2 Points -> Line Node
+    - 3+ Points -> Curve (Open or Closed),
+- Measure Angle
+  - Measuring the angle between two features in an image
+    - Angle Node
+- Measure Area
+  - A more detailed measurement of a feature such as tumor than length to estimate size in one 2D slice for estimation purposes.
+    - Closed Curve Node
+    - Plane Node
+- Measure Volume
+  - A more detailed measurement to quickly estimate size of an object in 3D space
+    - ROI Node
+
+Multiple curves for measurement purposes
+- Using an open curve node to place points along an Ultrasound M-Mode trace for determining cardiac output
+    - Control points occasionally added through ctrl-left click to insert point along curve for additional fine tuning.
+    - Precision usually not critical as placing points in a peak and valley cadence along a horizontal time scale
+    - All curves (endocardial and epicardial curves) shown at once
+
+## Other uses cases:
+- Placing an ROI to use to send a robotic stage for imaging purposes. Once placed, ROI is manipulated with left-mouse click to adjust size and position.
+- Using a Fiducial node to create a model for segmentation purposes ("Surface cut" segment editor effect)
