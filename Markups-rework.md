@@ -61,10 +61,10 @@ Using a Fiducial node to create a model for segmentation purposes ("Surface cut"
 (@hherhold)
 
 Using micro-CT scans of living or fossil insects, tagging/labeling morphological features:
-    - Segmented features are viewed in 3D
-    - Labels for features, usually as standard abbreviations, placed interactively in 3D view
-    - Typically between 50-200 labels in a given dataset, with frequent rotation, movement, scaling, and clipping of models
-    - Placement of labels is typically done quickly (not as quickly as GM landmarks, but I've hot-keyed it because I do so many at once)
-    - Rotating and moving the view can sometimes result in inadvertently grabbing a previously placed label and moving it
-    - Solution thus far has been to set the hotkey (';') to run a function that locks all previously placed labels in the given markup. This leaves the current one unlocked, but it's been better than the alternative.
+ - Segmented features are viewed in 3D
+ - Labels for features, usually as standard abbreviations, placed interactively in 3D view
+ - Typically between 50-200 labels in a given dataset, with frequent rotation, movement, scaling, and clipping of models
+ - Placement of labels is typically done quickly (not as quickly as GM landmarks, but I've hot-keyed it because I do so many at once)
+ - Rotating and moving the view can sometimes result in inadvertently grabbing a previously placed label and moving it
+ - Solution thus far has been to set the hotkey (';') to run a function that locks all previously placed labels in the given markup. This leaves the current one unlocked, but it's been better than the alternative.
 
