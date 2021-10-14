@@ -79,3 +79,8 @@ Preferred interaction is to use keyboard shortcuts for dropping a point, rotatin
 
 (@ezgimercan)
 General workflow is similar to above, load the model, visualize the texture (automated by custom scripts), mark a set of curves (for example nostrils, columella of the nose, philtrums of the lip etc) with as many point as necessary for each curve, export the curves. The number of curves and their names are pre-determined but number of points is not.
+
+## Annotating segment bronchi in chest CTs 
+
+(@rbumm)
+A frequent clinical task in lung surgery is to generate lung masks and airway segmentation in a chest CT, segment and label a tumor, and place fiducial markups at the end branches of all segment bronchi. We expect three segments in the right upper lobe, two in the middle lobe, five in the right lower lobe, five in the left upper lobe, and four in the left lower lobe. It would be great to have a set of lung fiducials available with approximate correct locations and labels texts. 
