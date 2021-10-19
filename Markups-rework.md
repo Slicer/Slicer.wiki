@@ -1,7 +1,7 @@
 # Main use cases for Markups module
 
 ## Landmark Registration
-- Placement of a pre-defined set of landmark fiducial points (@mikebind) + @ezgimercan
+- Placement of a pre-defined set of landmark fiducial points (@mikebind + @ezgimercan + @smrolfe)
 - Placement of two set of corresponding landmark points (not pre-defined, just whichever points I feel can be confidently identified on both volumes) for fiducial registration (@mikebind)
 
 ## Image resampling
@@ -74,6 +74,9 @@ Using micro-CT scans of living or fossil insects, tagging/labeling morphological
 General workflow: Load and 3D render a CT, load a fiducial markup template (a set of points with empty positions), mark them in the same order in each scan, export. Further analysis is done in custom Python scripts (batch mode) using landmark coordinates. It's common to have missing points - they are skipped (formerly set to position 0,0,0). Sometimes, a number (different for each scan) of points are added to the end of the template list (for example, to mark each osteotomy in a postop scan and this number depends on the specific scan). 
 
 Preferred interaction is to use keyboard shortcuts for dropping a point, rotating/adjusting view with mouse. Usually the interaction in views is locked for the markups node, this is unlocked when a point needs to be edited. 
+
+(smrolfe)
+Similar to above workflow, with non-clinical images from various modalities (microCT, MRI). Landmarks may be placed manually, automatically, or both. There's a need for a consistent number of named points for each specimen, with position noted as missing if it's not able to be placed. Placing missing points at (0,0,0) has caused issues with visualization and export to other analysis software in the past.
 
 ## Annotating curves (open and closed) on large number of surface models (OBJ+texture) 
 
