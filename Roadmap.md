@@ -30,7 +30,8 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
       - [ ] Create volume sequences by default when importing DICOM data
       - [ ] Update MultiVolume importer to create volume sequences by default instead of multivolume - July 2021
       - [ ] Remove MultiVolume explorer module, convert multivolume node to sequence node automatically when loading legacy scene - July 2022
-    - [ ] Remove Editor module (replaced by Segment Editor) - July 2021
+    - [x] Remove Editor module (replaced by Segment Editor module) - 2021-11-05
+    - [x] Remove Charts module (replaced by Plots module) - 2021-11-05
     - [ ] Remove lightbox view mode (very limited compared to multiple views; replaced by lightbox mode in Screen Capture module) - July 2021
   - Move non-essential features to extensions.
   - [ ] Use VTK oriented image data everywhere
