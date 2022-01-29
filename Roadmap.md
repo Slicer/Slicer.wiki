@@ -35,6 +35,8 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
     - [ ] Remove lightbox view mode (very limited compared to multiple views; replaced by lightbox mode in Screen Capture module) - July 2021
   - Move non-essential features to extensions.
   - [ ] Use VTK oriented image data everywhere
+- Code refactoring (for better robustness and maintainability)
+  - [ ] Rework DataProbe (it should use displayable manager, allow other modules to add corner annotations, and probably at least partially ported to C++)
 - Be more friendly to Python users
   - Make it possible to use Slicer features from any Python environment
 - Improve surface modeling
