@@ -1,5 +1,11 @@
 # Slicer 5.0
 
+## Slicer 5.0.2
+
+* Date: 2022/05/06
+* [a4420c378ebe8d84928f10bd3040d48181890a3b](https://github.com/Slicer/Slicer/commit/a4420c378ebe8d84928f10bd3040d48181890a3b), [v5.0.2](https://github.com/Slicer/Slicer/tree/v5.0.2)
+* Computed revision: 30822
+
 ## Slicer 5.0.1
 
 * Date: 2022/05/01
