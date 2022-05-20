@@ -18,6 +18,71 @@
 * [443372b68a5ac2404503a0ab3af2f567263fb26b](https://github.com/Slicer/Slicer/commit/443372b68a5ac2404503a0ab3af2f567263fb26b), [v5.0.0](https://github.com/Slicer/Slicer/tree/v5.0.0)
 * Computed revision: 30811
 
+
+* Contributors
+  
+  ```bash
+  $ git shortlog -s -n v4.11.20210226..v5.0.0
+   457  Andras Lasso
+   211  Jean-Christophe Fillion-Robin
+   150  James Butler
+    57  Kyle Sunderland
+    33  Csaba Pinter
+    20  Rafael Palomar
+    16  Ebrahim Ebrahim
+    13  Steve Pieper
+    10  Connor Bowley
+     7  Rudolf Bumm
+     7  Sara Rolfe
+     6  Fernando Bordignon
+     6  Mikhail Polkovnikov
+     5  Slicer Bot
+     5  kerim371
+     4  Hans Johnson
+     4  Kerim
+     3  Pierre BOUR
+     3  Pierre Bour
+     3  Rafael
+     3  Sam Horvath
+     2  Andrey Fedorov
+     2  DIV-on-github
+     2  David Allemang
+     2  David Garcia Mato
+     2  Dženan Zukić
+     2  Fernando
+     2  Fryderyk Kögl
+     2  Mauro I. Dominguez
+     2  Pablo Hernandez-Cerdan
+     2  Shreeraj Jadhav
+     2  Sylvain Bernhardt
+     2  Thibault Pelletier
+     2  Yi Gao
+     1  Alexis Girault
+     1  Alfredo Morales Pinzón
+     1  Aymeric Chataigner
+     1  Carol Johnson
+     1  Claudio Hoffmann
+     1  David García-Mato
+     1  Dwij Mistry
+     1  Hollister Herhold
+     1  Mark Asselin
+     1  Nathan
+     1  Nathan Beaumont
+     1  Raphael Bahegne
+     1  Rob Oakes
+     1  Simon Oxenford
+     1  Tom Birdsong
+     1  Xavier Riobe
+     1  chir-set
+     1  ferdymercury
+     1  koeglfryderyk
+     1  mikebind
+     1  numas
+     1  sobiny
+     1  tlfaller
+     1  xriobe
+  ```
+
 # Slicer 4.11
 
 ## Slicer 4.11.20210226
