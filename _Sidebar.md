@@ -2,6 +2,7 @@
 
 * [[Roadmap]]
 * [[Release Details]]
+* [[Release Process]]
 
 **[[Labs]]**
 
