@@ -1,0 +1,119 @@
+# Release Process
+
+_This page provides additional details for completing the steps tracked in the [release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template._
+
+### `CMakeLists.txt`: Update the Slicer version information for the release
+
+* In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
+
+* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Stable`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
+
+* Set variables:
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  ```
+
+* Commit the above changes:
+  ```bash
+  git add -A
+  git commit -m "ENH: Slicer ${X}.${Y}.${Z}"
+  ```
+
+### Tag the repository
+
+* Set variables:
+
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
+
+  GIT_TAG=v${X}.${Y}.${Z}
+  echo "GIT_TAG is ${GIT_TAG}"
+  ```
+
+* Create and push the tag
+
+  ```bash
+  git checkout main
+  git tag -s -m "ENH: Slicer ${X}.${Y}.${Z}" ${GIT_TAG}
+  git push origin ${GIT_TAG}
+  ```
+
+### `CMakeLists.txt`: Update the Slicer version information for the development
+
+* In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
+
+* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Experimental`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
+
+* Set variables:
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  ```
+
+* Commit the above changes:
+  ```bash
+  git add -A
+  git commit -m "ENH: Begin X.Y.Z development"
+  ```
+
+
+### Tag and publish SlicerBuildEnvironment docker image
+
+* Tag the docker build environment image. See https://github.com/Slicer/SlicerBuildEnvironment/blob/main/README.rst#maintainers
+
+  :bulb: _If the environment did not change, you may skip this step for patch release._
+
+* Keep track of the selected TAG for updating the release scripts.
+
+### Update_release_scripts
+
+See https://github.com/Slicer/DashboardScripts#maintenance-guides
+
+### Update ExtensionsIndex
+
+_:bulb: You may skip this step for patch release._
+
+* Create branch X.Y based of main:
+
+  ```bash
+  DEST_VERSION=X.Y
+ 
+  cd /tmp
+  git clone git@github.com:Slicer/ExtensionsIndex 
+  cd ExtensionsIndex
+  git checkout master
+  git push origin master:${DEST_VERSION}
+  ```
+
+### Create release branch
+
+_:bulb: Skip this step for patch release._
+
+_:bulb: You may skip this step for patch release._
+
+* Set variables (same value as in the previous step):
+
+  ```
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
+
+  GIT_TAG=v${X}.${Y}.${Z}
+  echo "GIT_TAG is ${GIT_TAG}"
+  ```
+
+* Create branch and push:
+  ```
+  cd ~/Projects/Slicer
+  git checkout -b master-${X}.${Y} ${GIT_TAG}
+  git push origin master-${X}.${Y}
+
+  ```
+
