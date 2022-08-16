@@ -1,5 +1,9 @@
 _This page provides additional details for completing the steps tracked in the [release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template._
 
+### Enable or disable regular nightly builds
+
+On each factory machines, regular nightly builds may be disabled or re-enabled through crontab or task scheduler.
+
 ### `CMakeLists.txt`: Update the Slicer version information for the release
 
 * In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
