@@ -115,3 +115,6 @@ _:bulb: You may skip this step for patch release._
   git push origin master-${X}.${Y}
   ```
 
+### Generate application and extension packages
+
+Generate packages running Slicer package scripts on each factory machines. These are the scripts updated in [Update release scripts](#update-release-scripts) section.
