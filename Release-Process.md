@@ -60,16 +60,15 @@ _This page provides additional details for completing the steps tracked in the [
   git commit -m "ENH: Begin X.Y.Z development"
   ```
 
-
 ### Tag and publish SlicerBuildEnvironment docker image
+
+:bulb: _If the environment did not change, you may skip this step for patch release._
 
 * Tag the docker build environment image. See https://github.com/Slicer/SlicerBuildEnvironment/blob/main/README.rst#maintainers
 
-  :bulb: _If the environment did not change, you may skip this step for patch release._
-
 * Keep track of the selected TAG for updating the release scripts.
 
-### Update_release_scripts
+### Update release scripts
 
 See https://github.com/Slicer/DashboardScripts#maintenance-guides
 
