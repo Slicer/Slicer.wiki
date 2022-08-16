@@ -126,3 +126,10 @@ Generate packages running Slicer package scripts on each factory machines. These
 
     See [here](https://en.wikipedia.org/w/index.php?title=3D_Slicer&type=revision&diff=1098081691&oldid=1096383317) for an example.
   * Review page (list of external dependencies, ... ) and edit as needed.
+
+### Update `ExtensionStats` module
+
+* Edit [ExtensionStats/ExtensionStats.py](https://github.com/Slicer/SlicerDeveloperToolsForExtensions/blob/master/ExtensionStats/ExtensionStats.py) adding an entry to the `releases_revisions` list.
+
+  For example, see [SlicerDeveloperToolsForExtensions@f8b4c9d93](https://github.com/Slicer/SlicerDeveloperToolsForExtensions/commit/f8b4c9d93a3f6b922c934ab78e0e4beaf607ce10) adding release `5.0.3` to the list.
+
