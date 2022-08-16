@@ -118,3 +118,11 @@ _:bulb: You may skip this step for patch release._
 ### Generate application and extension packages
 
 Generate packages running Slicer package scripts on each factory machines. These are the scripts updated in [Update release scripts](#update-release-scripts) section.
+
+### Update external websites
+
+* https://en.wikipedia.org/wiki/3DSlicer
+  * Edit page updating version and release date. Consider specifying an _Edit Summary_ like `Update latest revision to X.Y.Z. See this page for details: https://github.com/Slicer/Slicer/wiki/Release-Details`
+
+    See [here](https://en.wikipedia.org/w/index.php?title=3D_Slicer&type=revision&diff=1098081691&oldid=1096383317) for an example.
+  * Review page (list of external dependencies, ... ) and edit as needed.
