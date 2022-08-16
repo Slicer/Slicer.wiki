@@ -91,8 +91,6 @@ _:bulb: You may skip this step for patch release._
 
 ### Create release branch
 
-_:bulb: Skip this step for patch release._
-
 _:bulb: You may skip this step for patch release._
 
 * Set variables (same value as in the previous step):
@@ -112,6 +110,5 @@ _:bulb: You may skip this step for patch release._
   cd ~/Projects/Slicer
   git checkout -b master-${X}.${Y} ${GIT_TAG}
   git push origin master-${X}.${Y}
-
   ```
 
