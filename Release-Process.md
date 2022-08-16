@@ -1,5 +1,3 @@
-# Release Process
-
 _This page provides additional details for completing the steps tracked in the [release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template._
 
 ### `CMakeLists.txt`: Update the Slicer version information for the release
