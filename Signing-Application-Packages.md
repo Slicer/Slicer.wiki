@@ -143,6 +143,8 @@ It will print out a `LogFileURL` you can visit in a browser to get the results.
 
 * 2016: Max Smolens created the page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing](https://web.archive.org/web/20210117191150/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing).
 
-## Windows Code Signing
+## Windows
+
+_The steps described below are expected to be performed by a [@kitware](https://github.com/Kitware) employee and requires to be connected to the internal network._
 
 * See https://kwgitlab.kitware.com/software-process/package-signing/-/blob/master/doc/microsoft.md
