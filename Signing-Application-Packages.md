@@ -148,3 +148,31 @@ It will print out a `LogFileURL` you can visit in a browser to get the results.
 _The steps described below are expected to be performed by a [@kitware](https://github.com/Kitware) employee and requires to be connected to the internal network._
 
 * See https://kwgitlab.kitware.com/software-process/package-signing/-/blob/master/doc/microsoft.md
+
+### Code Signing using SHA-256
+
+For reference, the command below was used to sign the Slicer installers starting with version 4.6.
+
+```
+signtool.exe sign /f "C:\Users\dashboard\Downloads\codecert.pfx" /p <password> /fd sha256 /tr http://timestamp.digicert.com /td sha256 /v "C:\Users\dashboard\Downloads\installer.exe"
+```
+
+Then, with recent version of Slicer, the use of `/f "C:\path\to\cert.pfx" /p <password>` was switched with `/a` to support use of a hardware token.
+
+```
+/f specifies the path to the code signing certificate
+/p specifies the password for the code signing certificate
+/a select the best signing cert automatically
+/fd specifies the file digest algorithm
+/tr specifies the URL of the RFC-3161 timestamp server
+/td specifies the digest algorithm to be used by the timestamp server
+/v displays verbose output
+```
+
+### Acknowledgments and History
+
+* 2021: Windows signing semi-automated through private upload on `https://kwgitlab.kitware.com`
+
+* 2019: Windows signing semi-automated through private upload on `https://data.kitware.com`
+
+* 2016: Max Smolens created the page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing](https://web.archive.org/web/20211127050601/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing).
