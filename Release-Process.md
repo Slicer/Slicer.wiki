@@ -119,6 +119,38 @@ _:bulb: You may skip this step for patch release._
 
 Generate packages running Slicer package scripts on each factory machines. These are the scripts updated in [Update release scripts](#update-release-scripts) section.
 
+### Create release or patch release on slicer-packages.kitware.com
+
+_The steps described below applies to both releases and patch releases and are expected to be performed using an [API key](https://girder.readthedocs.io/en/latest/user-guide.html#api-keys) with scope set to `Full access`._
+
+* Install the python client
+
+  ```
+  cd /tmp
+  python -m venv slicer_release
+  source slicer_release/bin/activate
+  pip install slicer-package-manager
+  ```
+
+* Create release or patch release
+
+  _Copy the script below a text editor replacing `<placeholder>` with their expected value. `<revision>` corresponds to the revision based on "CommitCount" (e.g `30893` is the revision for release `5.0.3`.)_
+  
+  ```
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
+  
+  REVISION=<revision>
+  echo "REVISION is ${REVISION}"
+  
+  GIRDER_API_KEY=<token> \
+  slicer_package_manager_client \
+    --api-url https://slicer-packages.kitware.com/api/v1 release create \
+      Slicer ${X}.${Y}.${Z} ${REVISION}
+  ```
+
 ### Update external websites
 
 * https://en.wikipedia.org/wiki/3DSlicer
