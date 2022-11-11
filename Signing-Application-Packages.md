@@ -135,11 +135,17 @@ It will print out a `LogFileURL` you can visit in a browser to get the results.
 
 ### Acknowledgments and History
 
-* 2022: Jean-Christophe Fillion-Robin updated entitlements to support installing Slicer extensions or python packages providing unsigned libraries. See [Slicer#6065](https://github.com/Slicer/Slicer/issues/6065#issuecomment-1132504575)
+* 2022
+
+  * Renamed `macos-codesign-scripts` to `slicer-macos-codesign-scripts`
+
+  * The `macos-codesign-scripts` repository was transferred from the `jcfr` GitHub user to the `KitwareMedical` GitHub organization.
+
+  * Jean-Christophe Fillion-Robin updated entitlements to support installing Slicer extensions or python packages providing unsigned libraries. See [Slicer#6065](https://github.com/Slicer/Slicer/issues/6065#issuecomment-1132504575)
 
 * 2020: Jean-Christophe Fillion-Robin updated the signing script and included the required entitlements to support notarization. 
 
-* 2018: Jean-Christophe Fillion-Robin created https://github.com/jcfr/macos-codesign-scripts adapted from an original script contributed by Chuck Atkins.
+* 2018: Jean-Christophe Fillion-Robin created `https://github.com/jcfr/macos-codesign-scripts` adapted from an original script contributed by Chuck Atkins.
 
 * 2016: Max Smolens created the page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing](https://web.archive.org/web/20210117191150/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing).
 
