@@ -15,7 +15,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
   mkdir -p ~/tmp
   cd ~/tmp
   if [[ ! -e macos-codesign-scripts ]]; then
-    git clone https://github.com/jcfr/macos-codesign-scripts
+    git clone https://github.com/KitwareMedical/slicer-macos-codesign-scripts
   fi
   ```
 
