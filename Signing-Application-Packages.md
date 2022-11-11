@@ -14,7 +14,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
   ```bash
   mkdir -p ~/tmp
   cd ~/tmp
-  if [[ ! -e macos-codesign-scripts ]]; then
+  if [[ ! -e slicer-macos-codesign-scripts ]]; then
     git clone https://github.com/KitwareMedical/slicer-macos-codesign-scripts
   fi
   ```
@@ -34,7 +34,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
   version=X.Y.Z
   identifier=org.slicer.slicer
   cd ~/tmp
-  ./macos-codesign-scripts/sign.bash \
+  ./slicer-macos-codesign-scripts/sign.bash \
     ${identifier} ${version} \
     "Developer ID Application: Kitware Inc. (W38PE5Y733)" \
     "Developer ID Installer: Kitware Inc. (W38PE5Y733)" \
