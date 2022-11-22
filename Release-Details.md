@@ -1,3 +1,45 @@
+# Slicer 5.2
+
+## Slicer 5.2.0
+
+* Date: 2022/11/22
+* [44d626d08b5c675523ce9793c532c647dc9506bf](https://github.com/Slicer/Slicer/commit/44d626d08b5c675523ce9793c532c647dc9506bf), [v5.2.0](https://github.com/Slicer/Slicer/tree/v5.2.0)
+* Computed revision: 31414
+
+* Contributors
+  
+  ```bash
+  $ git shortlog -s -n v5.0.0..v5.2.0
+   156  Andras Lasso
+   123  Jean-Christophe Fillion-Robin
+    46  James Butler
+    12  Kyle Sunderland
+    12  Steve Pieper
+     8  Csaba Pinter
+     8  Rafael Palomar
+     5  kerim371
+     3  David Allemang
+     3  Fernando Bordignon
+     3  Mikhail Polkovnikov
+     3  Mouhamed DIOP
+     2  Connor Bowley
+     2  Dženan Zukić
+     2  Kerim Khemraev
+     2  Slicer Bot
+     2  luzpaz
+     1  Butui Hu
+     1  Dwij Mistry
+     1  Gabriel Müller
+     1  Hannah Morilak
+     1  Hans Johnson
+     1  Mathieu Albi
+     1  Mauro I. Dominguez
+     1  Yi Gao
+     1  chir-set
+     1  luz paz
+     1  marcus-wirtz-snkeos
+  ```
+
 # Slicer 5.0
 
 ## Slicer 5.0.3
