@@ -1,5 +1,28 @@
 _This page provides additional details for completing the steps tracked in the [release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template._
 
+### Announce release process in progress
+
+In the [Development](https://discourse.slicer.org/c/dev/5) category, create a new topic based on the following template:
+
+* Title:
+
+  ```
+  Release of Slicer X.Y in progress: Regular builds are disabled
+  ```
+
+* Content:
+
+  ```
+  This evening, regular preview and stable builds of Slicer and associated extensions will be disabled in favor of a new stable release.
+
+  To track the progress, see https://github.com/Slicer/Slicer/issues/1234
+  ```
+
+replacing
+
+* `1234` with the pinned release issue
+* `X.Y` with the major and minor version
+
 ### Enable or disable regular nightly builds
 
 On each factory machines, regular nightly builds may be disabled or re-enabled through crontab or task scheduler.
