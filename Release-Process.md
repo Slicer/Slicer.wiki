@@ -150,16 +150,20 @@ _The steps described below applies to both releases and patch releases and are e
 
   ```
   cd /tmp
-  python -m venv slicer_release
+  py=$(which python3 || which python)
+  $py -m venv slicer_release
   source slicer_release/bin/activate
-  pip install slicer-package-manager
+  pip install wheel 
+  pip install slicer-package-manager-client
   ```
 
 * Create release or patch release
 
-  _Copy the script below a text editor replacing `<placeholder>` with their expected value. `<revision>` corresponds to the revision based on "CommitCount" (e.g `30893` is the revision for release `5.0.3`.)_
+  _Copy the script below a text editor replacing `<placeholder>` with their expected value. `<revision>` corresponds to the revision based on "CommitCount" (e.g `30893` is the revision for release `5.0.3`. for list of revisions, see the [Release-Details](https://github.com/Slicer/Slicer/wiki/Release-Details) wiki page.)_
   
   ```
+  GIRDER_TOKEN_SLICER_PACKAGES_KITWARE_COM=<token>
+
   X=<major-version>
   Y=<minor-version>
   Z=<patch-version>
@@ -168,7 +172,7 @@ _The steps described below applies to both releases and patch releases and are e
   REVISION=<revision>
   echo "REVISION is ${REVISION}"
   
-  GIRDER_API_KEY=<token> \
+  GIRDER_API_KEY=${GIRDER_TOKEN_SLICER_PACKAGES_KITWARE_COM} \
   slicer_package_manager_client \
     --api-url https://slicer-packages.kitware.com/api/v1 release create \
       Slicer ${X}.${Y}.${Z} ${REVISION}
