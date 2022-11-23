@@ -178,6 +178,20 @@ _The steps described below applies to both releases and patch releases and are e
       Slicer ${X}.${Y}.${Z} ${REVISION}
   ```
 
+### Copy draft application & extension packages into the new release folder
+
+* Open the Girder UI, go to [Applications/packages/Slicer/draft](https://slicer-packages.kitware.com/#collection/5f4474d0e1d8c75dfc70547e/folder/5f4474d0e1d8c75dfc705484)
+
+* Look for the specific application revision folder under the `draft`.
+
+  _:bulb: You may have to Click on `Show more folders...` until the expected `<revision>` folder appears._
+
+* Toggle the checkboxes for the three application packages and the `extensions` folder.
+
+* Select all the element contained in this folder by using the `Pick all checked resources for Copy or Move` action
+
+* Go to the new release folder and use the `Copy picked resources here` action.
+
 ### Update external websites
 
 * https://en.wikipedia.org/wiki/3DSlicer
