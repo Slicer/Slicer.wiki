@@ -7,7 +7,7 @@ In the [Development](https://discourse.slicer.org/c/dev/5) category, create a ne
 * Title:
 
   ```
-  Release of Slicer X.Y in progress: Regular builds are disabled
+  Release of Slicer X.Y in progress
   ```
 
 * Content:
