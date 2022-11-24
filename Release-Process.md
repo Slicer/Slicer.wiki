@@ -122,6 +122,25 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 
 * Keep track of the selected TAG for updating the release scripts.
 
+### Create maintenance branch
+
+* Set variables:
+
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  echo "X.Y is ${X}.${Y}"
+
+  GIT_TAG=v${X}.${Y}.0
+  echo "GIT_TAG is ${GIT_TAG}"
+  ```
+
+* Create and push the branch:
+  ```bash
+  git checkout -b ${X}.${Y} ${GIT_TAG}
+  git push origin ${X}.${Y}
+  ```
+
 ### Update release scripts
 
 See https://github.com/Slicer/DashboardScripts#maintenance-guides
@@ -140,29 +159,6 @@ _:bulb: You may skip this step for patch release._
   cd ExtensionsIndex
   git checkout master
   git push origin master:${DEST_VERSION}
-  ```
-
-### Create release branch
-
-_:bulb: You may skip this step for patch release._
-
-* Set variables (same value as in the previous step):
-
-  ```
-  X=<major-version>
-  Y=<minor-version>
-  Z=<patch-version>
-  echo "X.Y.Z is ${X}.${Y}.${Z}"
-
-  GIT_TAG=v${X}.${Y}.${Z}
-  echo "GIT_TAG is ${GIT_TAG}"
-  ```
-
-* Create branch and push:
-  ```
-  cd ~/Projects/Slicer
-  git checkout -b master-${X}.${Y} ${GIT_TAG}
-  git push origin master-${X}.${Y}
   ```
 
 ### Generate application and extension packages
