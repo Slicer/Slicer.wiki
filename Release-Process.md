@@ -56,6 +56,20 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 
 ### `CMakeLists.txt`: Update the Slicer version information for the release
 
+* Checkout the branch
+
+  ```bash
+  git fetch origin
+
+  # for release
+  git checkout main
+  git reset --hard origin/main
+
+  # for patch release
+  git checkout ${X}.${Y}
+  git reset --hard origin/${X}.${Y}
+  ```
+
 * In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
 
 * Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Stable`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
@@ -74,6 +88,11 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   git commit -m "ENH: Slicer ${X}.${Y}.${Z}"
   ```
 
+* For **patch release**, verify and push the changes:
+  ```bash
+  git push origin "${X}.${Y}"
+  ```
+
 ### Tag the repository
 
 * Set variables:
@@ -88,10 +107,23 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   echo "GIT_TAG is ${GIT_TAG}"
   ```
 
+* Checkout the branch
+
+  ```bash
+  git fetch origin
+
+  # for release
+  git checkout main
+  git reset --hard origin/main
+
+  # for patch release
+  git checkout ${X}.${Y}
+  git reset --hard origin/${X}.${Y}
+  ```
+
 * Create and push the tag
 
   ```bash
-  git checkout main
   git tag -s -m "ENH: Slicer ${X}.${Y}.${Z}" ${GIT_TAG}
   git push origin ${GIT_TAG}
   ```
