@@ -23,6 +23,33 @@ replacing
 * `1234` with the pinned release issue
 * `X.Y` with the major and minor version
 
+
+### Update "Release in progress" post
+
+Update the existing topic in the [Development](https://discourse.slicer.org/c/dev/5) category adding a reply based of the following template:
+
+  ```
+  This evening, regular preview and stable builds of Slicer and associated extensions will be disabled in favor of a **patch** release.
+
+  Fixes to be integrated are listed in the [Slicer X.Y.Z](https://github.com/Slicer/Slicer/milestone/NNN?closed=1) milestone.
+
+  To track the progress, see https://github.com/Slicer/Slicer/issues/1234
+
+  <!--
+  Notes:
+  * Thanks to @contributor1, @contributor2 and @contributor3 for identifying and fixing the regressions :pray: 
+  * To avoid similar regressions, issues [#5678](https://github.com/Slicer/Slicer/issues/5678) has been created.
+  -->
+  ```
+
+replacing
+
+* `1234` with the pinned release issue
+* `NNN` with the milestone associated with the patch release
+* `X.Y.Z` with the major, minor and patch version
+
+and uncommenting & updating the `Notes` section.
+
 ### Enable or disable regular nightly builds
 
 On each factory machines, regular nightly builds may be disabled or re-enabled through crontab or task scheduler.
