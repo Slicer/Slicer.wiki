@@ -270,7 +270,38 @@ _The steps described below applies to both releases and patch releases and are e
 
 ### Update `ExtensionStats` module
 
-* Edit [ExtensionStats/ExtensionStats.py](https://github.com/Slicer/SlicerDeveloperToolsForExtensions/blob/master/ExtensionStats/ExtensionStats.py) adding an entry to the `releases_revisions` list.
+* Checkout [SlicerDeveloperToolsForExtensions](https://github.com/Slicer/SlicerDeveloperToolsForExtensions) repository.
 
-  For example, see [SlicerDeveloperToolsForExtensions@f8b4c9d93](https://github.com/Slicer/SlicerDeveloperToolsForExtensions/commit/f8b4c9d93a3f6b922c934ab78e0e4beaf607ce10) adding release `5.0.3` to the list.
+  ```bash
+  cd /tmp
+  git clone git@github.com:Slicer/SlicerDeveloperToolsForExtensions.git
+  ```
+
+* Add an entry to the `releases_revisions` list in [ExtensionStats/ExtensionStats.py](https://github.com/Slicer/SlicerDeveloperToolsForExtensions/blob/master/ExtensionStats/ExtensionStats.py).
+
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
+
+  REVISION=<revision>
+  echo "REVISION is ${REVISION}"
+
+  cd /tmp/SlicerDeveloperToolsForExtensions
+  sed -i "/^      # NEXT RELEASE REVISION/i \ \ \ \ \ \ '${X}.${Y}.${Z}': '${REVISION}'," ExtensionStats/ExtensionStats.py
+  git diff
+  ```
+
+* Create the branch and commit.
+
+  ```bash
+  git checkout -b add-release-${X}.${Y}.${Z}-revision
+
+  git add ExtensionStats/ExtensionStats.py
+
+  git commit -m "ExtensionStats: Add Slicer ${X}.${Y}.${Z}
+
+  See https://github.com/Slicer/Slicer/wiki/Release-Details#slicer-${X}${Y}${Z}"
+  ```
 
