@@ -116,8 +116,6 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 
 ### Tag and publish SlicerBuildEnvironment docker image
 
-:bulb: _If the environment did not change, you may skip this step for patch release._
-
 * Tag the docker build environment image. See https://github.com/Slicer/SlicerBuildEnvironment/blob/main/README.rst#maintainers
 
 * Keep track of the selected TAG for updating the release scripts.
@@ -146,8 +144,6 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 See https://github.com/Slicer/DashboardScripts#maintenance-guides
 
 ### Update ExtensionsIndex
-
-_:bulb: You may skip this step for patch release._
 
 * Create branch X.Y based on main:
 
