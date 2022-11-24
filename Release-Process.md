@@ -157,8 +157,8 @@ _:bulb: You may skip this step for patch release._
   cd /tmp
   git clone git@github.com:Slicer/ExtensionsIndex 
   cd ExtensionsIndex
-  git checkout master
-  git push origin master:${DEST_VERSION}
+  git checkout main
+  git push origin main:${DEST_VERSION}
   ```
 
 ### Generate application and extension packages
