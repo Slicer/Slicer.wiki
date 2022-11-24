@@ -65,11 +65,12 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   X=<major-version>
   Y=<minor-version>
   Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
   ```
 
 * Commit the above changes:
   ```bash
-  git add -A
+  git add CMakeLists.txt Utilities/Scripts/SlicerWizard/__version__.py
   git commit -m "ENH: Slicer ${X}.${Y}.${Z}"
   ```
 
@@ -97,7 +98,9 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 
 ### `CMakeLists.txt`: Update the Slicer version information for the development
 
-* In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
+* In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt)
+  * update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
+  * update variable `_commit_count_offsets` allocating revisions for patch releases
 
 * Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Experimental`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
 
@@ -106,12 +109,18 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   X=<major-version>
   Y=<minor-version>
   Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
   ```
 
 * Commit the above changes:
   ```bash
-  git add -A
-  git commit -m "ENH: Begin X.Y.Z development"
+  git add CMakeLists.txt Utilities/Scripts/SlicerWizard/__version__.py
+  git commit -m "ENH: Begin ${X}.${Y}.${Z} development"
+  ```
+
+* Verify and push the changes
+  ```bash
+  git push origin main
   ```
 
 ### Tag and publish SlicerBuildEnvironment docker image
