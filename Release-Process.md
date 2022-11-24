@@ -220,6 +220,14 @@ _The steps described below applies to both releases and patch releases and are e
 
 * Go to the new release folder and use the `Copy picked resources here` action.
 
+### Upload signed release packages
+
+* Go to the new release folder.
+
+* For the relevant `Slicer_<os>_<arch>_<revision>` items, replace the content by uploading the signed release packages.
+
+  _:bulb: The "Replace file content" action is available in the "Files & links"._
+
 ### Update external websites
 
 * https://en.wikipedia.org/wiki/3DSlicer
