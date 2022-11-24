@@ -26,7 +26,7 @@ replacing
 
 ### Update "Release in progress" post
 
-Update the existing topic in the [Development](https://discourse.slicer.org/c/dev/5) category adding a reply based of the following template:
+Update the existing topic in the [Development](https://discourse.slicer.org/c/dev/5) category adding a reply based on the following template:
 
   ```
   This evening, regular preview and stable builds of Slicer and associated extensions will be disabled in favor of a **patch** release.
@@ -130,7 +130,7 @@ See https://github.com/Slicer/DashboardScripts#maintenance-guides
 
 _:bulb: You may skip this step for patch release._
 
-* Create branch X.Y based of main:
+* Create branch X.Y based on main:
 
   ```bash
   DEST_VERSION=X.Y
