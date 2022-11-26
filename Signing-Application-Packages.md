@@ -31,14 +31,15 @@ _The steps described below are expected to be performed by a [@kitware](https://
 * Run signing script replacing `X.Y.Z` with the expected value.
 
   ```bash
-  version=X.Y.Z
-  identifier=org.slicer.slicer
+  PACKAGE_NAME=Slicer
+  PACKAGE_VERSION=X.Y.Z
+  PACKAGE_IDENTIFIER=org.slicer.slicer
   cd ~/tmp
   ./slicer-macos-codesign-scripts/sign.bash \
-    ${identifier} ${version} \
+    ${PACKAGE_IDENTIFIER} ${PACKAGE_VERSION} \
     "Developer ID Application: Kitware Inc. (W38PE5Y733)" \
     "Developer ID Installer: Kitware Inc. (W38PE5Y733)" \
-    ./Slicer-${version}-macosx-amd64.dmg
+    ./${PACKAGE_NAME}-${PACKAGE_VERSION}-macosx-amd64.dmg
   ```
 
 ### Notarization Initial Setup 
