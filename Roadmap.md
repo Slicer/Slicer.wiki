@@ -19,10 +19,9 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
   - Remove rarely used or obsolete features. This reduces maintenance and support workload, giving more time to focus on other features.
     - Retire Annotations module (replaced by Markups, Screen Capture, Scene views)
       - [x] Deprecate Annotations module - April 2021
-      - [ ] :runner: Update all Slicer core modules to work with markups module as well
-      - [ ] Update all Slicer core modules to create markups node by default - May 2022
-      - [ ] Hide Annotations module GUI
-      - [ ] Remove Annotations module, convert annotations node to markups node when loading data from file - May 2023
+      - [ ] :runner: Update all Slicer core modules to work with markups module - https://1drv.ms/x/s!Arm_AFxB9yqHydRUBei9oHHGcSpSVA?e=9U03cR
+      - [x] Update all Slicer core modules to create markups node by default - May 2022
+      - [x] Remove Annotations module, convert annotations node to markups node when loading data from file - January 2023
     - Retire MultiVolume module (replaced by Sequences)
       - [ ] Implement intensity-time curve plots for multiple volume sequences
       - [ ] Implement intensity-time curve plots for regions defined by segmentation (https://slicer.readthedocs.io/en/latest/developer_guide/script_repository.html#plot-segments-average-intensity-over-time)
