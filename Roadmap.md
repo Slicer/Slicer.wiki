@@ -4,7 +4,7 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
 
 - Improve usability
   - [ ] Make simple things simple and complex things possible.
-  - [ ] :runner: Implement internationalization infrastructure, provide localization in English, French, and Spanish
+  - [ ] :runner: Implement internationalization infrastructure, provide localization in English, French, and Spanish - see https://github.com/Slicer/Slicer/labels/domain%3Ai18n
   - [ ] Add global undo/redo
   - [ ] Clean up scene view (make it only store display properties; use sequence nodes for storing old states of nodes)
   - [ ] :runner: Move documentation from wiki to readthedocs
@@ -37,7 +37,8 @@ This is a work in progress. Somewhat inspired by how vscode teams manages its [r
 - Code refactoring (for better robustness and maintainability)
   - [ ] Rework DataProbe (it should use displayable manager, allow other modules to add corner annotations, and probably at least partially ported to C++)
 - Be more friendly to Python users
-  - Make it possible to use Slicer features from any Python environment
+  - [ ] Make it possible to use Slicer features from any Python environment
+  - [ ] Make auto-complete, documentation, type information available for Python IDEs
 - Improve surface modeling
   - [ ] Create "Model Editor" module: Similar to Segment Editor, but for models. It will use Dynamic Modeler tool as backend.
   - [ ] Boolean surface operations: Add vtkbool-based Boolean mesh operations to Dynamic Modeler module. Combine Models module is now available in Sandbox extension as a preview.
