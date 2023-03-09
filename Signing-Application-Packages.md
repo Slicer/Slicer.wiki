@@ -1,6 +1,10 @@
 
 ## macOS
 
+The [Gatekeeper][gatekeeper] feature in macOS helps protect against malicious software. If a user runs an application downloaded from the internet, Gatekeeper verifies the application's digital signature as well as its notarization status and displays a warning if verification fails. Reasons verification might fail include the app having been tampered with, or the app not having been signed & notarized at all.
+
+[gatekeeper]: https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web
+
 ### Code Signing
 
 _The steps described below are expected to be performed by a [@kitware](https://github.com/Kitware) employee and requires to be connected to the internal network._
@@ -42,6 +46,37 @@ _The steps described below are expected to be performed by a [@kitware](https://
     ./${PACKAGE_NAME}-${PACKAGE_VERSION}-macosx-amd64.dmg
   ```
 
+### Code Signing Details
+
+This section provides additional details that may be helpful to better understand the signing process.
+
+#### Developer ID certificate
+
+A `Developer ID certificate` is required to sign an application for distribution outside of the Mac App Store. Once a Slicer package is signed with this type of certificate, Gatekeeper's verification will succeed and users will be able to run the application without warnings.
+
+Only the team agent for an organization in the Apple Developer program has authority to create Developer ID certificates. Certificates can be created using Xcode or on the Apple Developer site: https://developer.apple.com/account/mac/certificate/.
+
+There are two types of Developer ID certificates:
+* The `Developer ID Application` certificate is used to sign installers in the `.dmg` format.
+* The `Developer ID Installer` certificate is used to sign installers in `.pkg` format.
+
+Using a self-signed certificate as opposed to a `Developer ID certificate` is appropriate while testing the packaging process. To create a self-signed certificate, follow the steps in [Obtaining a Signing Identity](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html#//apple_ref/doc/uid/TP40005929-CH4-SW30) described in the section titled "To obtain a self-signed certificate using Certificate Assistant."
+
+#### App identifier
+
+Code signing an application requires a unique app identifier. If each new build of an application is signed using the same identifier, Gatekeeper will recognize new builds as being an updated version and will transparently run the updated version as usually without requested verification from the user.
+
+The unique app identifiers are typically hierarchical names in [reverse DNS notation][cfbundleidentifier]. The default value for Slicer is `org.slicer.slicer` and the value for Slicer-based applications is set in the top-level `CMakeLists.txt`.
+
+[cfbundleidentifier]: https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleidentifier
+
+#### Authentication
+
+Depending on the environment in which code signing is being performed, it may be necessary to take one or more of the following steps to use the codesign tool without user interaction (i.e. authentication):
+
+* Run `security unlock-keychain`
+* In Keychain Access, edit the certificate's private key to "allow all applications to access this item" (right click on the private key, then choose Get Info)
+* Add the signing certificate to the system keychain instead of the login keychain
 ### Notarization Initial Setup 
 
 _The following steps are expected to be performed by a [@kitware](https://github.com/Kitware) employee on a macOS workstation._
@@ -135,6 +170,10 @@ $ xcrun altool --notarization-info $uuid -u $appleid -p @keychain:altool-notariz
 It will print out a `LogFileURL` you can visit in a browser to get the results.
 
 ### Acknowledgments and History
+
+* 2023
+
+  * Add `Code Signing Details` section adapted from `Prerequisites` section originally written by Max Smolens and referenced below. 
 
 * 2022
 
