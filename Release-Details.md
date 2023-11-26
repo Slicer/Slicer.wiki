@@ -1,3 +1,41 @@
+# Slicer 5.6
+
+## Slicer 5.6.0
+
+* Date: 2023/11/26
+* [0a13b9c61f835c2a13a5b0686a43da1aba43b52d](https://github.com/Slicer/Slicer/commit/0a13b9c61f835c2a13a5b0686a43da1aba43b52d), [v5.6.0](https://github.com/Slicer/Slicer/tree/v5.6.0)
+* Computed revision: 32590
+
+* Contributors
+
+  ```bash
+  $ git shortlog -s -n v5.4.0..v5.6.0
+     145  Jean-Christophe Fillion-Robin
+      22  Andras Lasso
+      17  dependabot[bot]
+      11  Jon Haitz Legarreta Gorroño
+       9  James Butler
+       8  Kyle Sunderland
+       8  Tom Birdsong
+       6  Csaba Pinter
+       5  Lee Newberg
+       3  Natalie Johnston
+       3  Steve Pieper
+       2  Mouhamed DIOP
+       2  Tom Osika
+       1  Christian Herz
+       1  Davide Punzo
+       1  Harald Scheirich
+       1  Jacob Moore
+       1  Maurilio Genovese
+       1  SET
+       1  Sam Horvath
+       1  Slicer Bot
+       1  Stephen Crowell
+       1  Tamas Ungi
+       1  marcus-wirtz-snkeos
+  ```
+
 # Slicer 5.4
 
 ## Slicer 5.4.0
