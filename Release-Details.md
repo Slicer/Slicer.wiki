@@ -9,27 +9,31 @@
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v5.4.0..v5.6.0
-     145  Jean-Christophe Fillion-Robin
-      22  Andras Lasso
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.4.0..v5.6.0
+     161  Jean-Christophe Fillion-Robin
+      29  Andras Lasso
       17  dependabot[bot]
+      14  James Butler
+      12  Lee Newberg
       11  Jon Haitz Legarreta Gorroño
-       9  James Butler
-       8  Kyle Sunderland
-       8  Tom Birdsong
-       6  Csaba Pinter
-       5  Lee Newberg
+       9  Kyle Sunderland
+       9  Tom Birdsong
+       7  Csaba Pinter
+       7  Steve Pieper
        3  Natalie Johnston
-       3  Steve Pieper
+       3  Tom Osika
+       2  Harald Scheirich
+       2  Martin Strunz
        2  Mouhamed DIOP
-       2  Tom Osika
+       2  Sam Horvath
        1  Christian Herz
        1  Davide Punzo
-       1  Harald Scheirich
+       1  Fernando Bordignon
        1  Jacob Moore
+       1  Kerim Khemraev
+       1  Lucas Gandel
        1  Maurilio Genovese
        1  SET
-       1  Sam Horvath
        1  Slicer Bot
        1  Stephen Crowell
        1  Tamas Ungi
@@ -47,52 +51,60 @@
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v5.2.0..v5.4.0
-   157  Andras Lasso
-   150  Jean-Christophe Fillion-Robin
-    49  Connor Bowley
-    42  James Butler
-    12  dependabot[bot]
-    11  Mouhamed DIOP
-    10  Kyle Sunderland
-    10  Steve Pieper
-     9  Csaba Pinter
-     7  Aymeric Chataigner
-     7  Ben Zwick
-     7  Martin Strunz
-     6  Rafael Palomar
-     5  Jon Haitz Legarreta Gorroño
-     3  David Allemang
-     3  Idrissa SECK
-     3  luzpaz
-     2  Davide Punzo
-     2  Sara Rolfe
-     2  Slicer Bot
-     2  Stephen Crowell
-     2  cpoette
-     1  Aaron Gee
-     1  Adam Aji
-     1  Alistair McCutcheon
-     1  Aravind
-     1  Chaoyang.Wang
-     1  Daniel Fernández-García
-     1  Dženan Zukić
-     1  Gabriel Muller
-     1  Harald Scheirich
-     1  Kerim
-     1  Lee Newberg
-     1  Lucas Gandel
-     1  Matthew Vine
-     1  Mauro I. Dominguez
-     1  Mikhail Polkovnikov
-     1  Mikolaj Buchwald
-     1  Sam Horvath
-     1  Tamas Ungi
-     1  marcus-wirtz-snkeos
-     1  mikebind
-     1  muratmaga
-     1  slicerbot
-     1  stephencrowell
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.2.0..v5.4.0
+     183  Jean-Christophe Fillion-Robin
+     180  Andras Lasso
+      54  James Butler
+      52  Connor Bowley
+      16  Steve Pieper
+      12  dependabot[bot]
+      11  Mouhamed DIOP
+      10  Kyle Sunderland
+      10  Martin Strunz
+       9  Csaba Pinter
+       8  Aymeric Chataigner
+       7  Ben Zwick
+       7  Rafael Palomar
+       5  David Allemang
+       5  Idrissa SECK
+       5  Jon Haitz Legarreta Gorroño
+       4  Sam Horvath
+       4  luzpaz
+       2  Davide Punzo
+       2  Gabriel Muller
+       2  Lucas Gandel
+       2  Sara Rolfe
+       2  Slicer Bot
+       2  Stephen Crowell
+       2  cpoette
+       1  Aaron Gee
+       1  Adam Aji
+       1  Alistair McCutcheon
+       1  Aravind
+       1  Chaoyang.Wang
+       1  Daniel Fernández-García
+       1  David Gobbi
+       1  Dženan Zukić
+       1  Harald Scheirich
+       1  Kerim
+       1  Lee Newberg
+       1  Mathieu Albi
+       1  Matthew Vine
+       1  Mauro I. Dominguez
+       1  Mikhail Polkovnikov
+       1  Mikolaj Buchwald
+       1  ProgramItUp
+       1  Rupert Nash
+       1  SET
+       1  Saleem Edah-Tally
+       1  Sean McBride
+       1  Tamas Ungi
+       1  Tom Birdsong
+       1  marcus-wirtz-snkeos
+       1  mikebind
+       1  muratmaga
+       1  slicerbot
+       1  stephencrowell
   ```
 
 # Slicer 5.2
@@ -118,35 +130,47 @@
 * Contributors
   
   ```bash
-  $ git shortlog -s -n v5.0.0..v5.2.0
-   156  Andras Lasso
-   123  Jean-Christophe Fillion-Robin
-    46  James Butler
-    12  Kyle Sunderland
-    12  Steve Pieper
-     8  Csaba Pinter
-     8  Rafael Palomar
-     5  kerim371
-     3  David Allemang
-     3  Fernando Bordignon
-     3  Mikhail Polkovnikov
-     3  Mouhamed DIOP
-     2  Connor Bowley
-     2  Dženan Zukić
-     2  Kerim Khemraev
-     2  Slicer Bot
-     2  luzpaz
-     1  Butui Hu
-     1  Dwij Mistry
-     1  Gabriel Müller
-     1  Hannah Morilak
-     1  Hans Johnson
-     1  Mathieu Albi
-     1  Mauro I. Dominguez
-     1  Yi Gao
-     1  chir-set
-     1  luz paz
-     1  marcus-wirtz-snkeos
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.0.0..v5.2.0
+     178  Andras Lasso
+     142  Jean-Christophe Fillion-Robin
+      56  James Butler
+      24  Steve Pieper
+      13  Kyle Sunderland
+      10  Rafael Palomar
+       8  Csaba Pinter
+       5  kerim371
+       3  David Allemang
+       3  Fernando Bordignon
+       3  Mikhail Polkovnikov
+       3  Mouhamed DIOP
+       3  Sonia Pujol
+       2  Connor Bowley
+       2  Dženan Zukić
+       2  Gabriel Muller
+       2  Kerim Khemraev
+       2  Mauro I. Dominguez
+       2  Slicer Bot
+       2  luz paz
+       2  luzpaz
+       1  Andrey Fedorov
+       1  Butui Hu
+       1  Dwij Mistry
+       1  Ebrahim Ebrahim
+       1  Gabriel Müller
+       1  Hannah Morilak
+       1  Hans Johnson
+       1  Hollister Herhold
+       1  Hu Butui
+       1  Jean-Christophe Fillion-Robin <jchris.fillionr@kitware.com
+       1  Julien Finet
+       1  Lisa Avila
+       1  Lucas Gandel
+       1  Mathieu Albi
+       1  Matthew Woehlke
+       1  Yi Gao
+       1  Yvette Fitzgerald
+       1  chir-set
+       1  marcus-wirtz-snkeos
   ```
 
 # Slicer 5.0
@@ -179,65 +203,73 @@
 * Contributors
   
   ```bash
-  $ git shortlog -s -n v4.11.20210226..v5.0.0
-   457  Andras Lasso
-   211  Jean-Christophe Fillion-Robin
-   150  James Butler
-    57  Kyle Sunderland
-    33  Csaba Pinter
-    20  Rafael Palomar
-    16  Ebrahim Ebrahim
-    13  Steve Pieper
-    10  Connor Bowley
-     7  Rudolf Bumm
-     7  Sara Rolfe
-     6  Fernando Bordignon
-     6  Mikhail Polkovnikov
-     5  Slicer Bot
-     5  kerim371
-     4  Hans Johnson
-     4  Kerim
-     3  Pierre BOUR
-     3  Pierre Bour
-     3  Rafael
-     3  Sam Horvath
-     2  Andrey Fedorov
-     2  DIV-on-github
-     2  David Allemang
-     2  David Garcia Mato
-     2  Dženan Zukić
-     2  Fernando
-     2  Fryderyk Kögl
-     2  Mauro I. Dominguez
-     2  Pablo Hernandez-Cerdan
-     2  Shreeraj Jadhav
-     2  Sylvain Bernhardt
-     2  Thibault Pelletier
-     2  Yi Gao
-     1  Alexis Girault
-     1  Alfredo Morales Pinzón
-     1  Aymeric Chataigner
-     1  Carol Johnson
-     1  Claudio Hoffmann
-     1  David García-Mato
-     1  Dwij Mistry
-     1  Hollister Herhold
-     1  Mark Asselin
-     1  Nathan
-     1  Nathan Beaumont
-     1  Raphael Bahegne
-     1  Rob Oakes
-     1  Simon Oxenford
-     1  Tom Birdsong
-     1  Xavier Riobe
-     1  chir-set
-     1  ferdymercury
-     1  koeglfryderyk
-     1  mikebind
-     1  numas
-     1  sobiny
-     1  tlfaller
-     1  xriobe
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.11.20210226..v5.0.0
+     502  Andras Lasso
+     238  Jean-Christophe Fillion-Robin
+     159  James Butler
+      59  Kyle Sunderland
+      37  Csaba Pinter
+      22  Steve Pieper
+      21  Rafael Palomar
+      17  Ebrahim Ebrahim
+      13  Connor Bowley
+      11  Fernando Bordignon
+       7  Rudolf Bumm
+       7  Sara Rolfe
+       6  Hans Johnson
+       6  Mikhail Polkovnikov
+       5  Slicer Bot
+       5  kerim371
+       4  Dženan Zukić
+       4  Kerim
+       4  Pierre BOUR
+       3  David Garcia Mato
+       3  Pierre Bour
+       3  Rafael
+       3  Sam Horvath
+       2  Andrey Fedorov
+       2  DIV-on-github
+       2  David Allemang
+       2  Fernando
+       2  Fryderyk Kögl
+       2  Henry Schreiner
+       2  Julien Finet
+       2  Mauro I. Dominguez
+       2  Pablo Hernandez-Cerdan
+       2  Shreeraj Jadhav
+       2  Sylvain Bernhardt
+       2  Thibault Pelletier
+       2  Xavier Riobe
+       2  Yi Gao
+       1  Alexis Girault
+       1  Alfredo Morales Pinzón
+       1  Alireza
+       1  Andinet Enquobahrie
+       1  Aymeric Chataigner
+       1  Carol Johnson
+       1  Claudio Hoffmann
+       1  David García-Mato
+       1  Dwij Mistry
+       1  Fernando Perez-Garcia
+       1  Hollister Herhold
+       1  Jillian Cutrone
+       1  Mark Asselin
+       1  Nathan
+       1  Nathan Beaumont
+       1  Raphael Bahegne
+       1  Rob Oakes
+       1  Simon Oxenford
+       1  Tom Birdsong
+       1  chir-set
+       1  ferdymercury
+       1  jahnavi0801
+       1  jingyangxie
+       1  koeglfryderyk
+       1  mikebind
+       1  numas
+       1  sobiny
+       1  tlfaller
+       1  xriobe
   ```
 
 # Slicer 4.11
@@ -285,34 +317,39 @@ _This is the last Slicer release created from sources managed using Subversion (
 * Contributors
   
   ```bash
-  $ git shortlog -s -n v4.8.0..v4.10.0
-   424  Jean-Christophe Fillion-Robin
-   233  Andras Lasso
-    61  Csaba Pinter
-    33  Steve Pieper
-    27  Isaiah Norton
-    14  Pablo Hernandez-Cerdan
-    11  Alexis Girault
-    10  Johan Andruejol
-     6  Dženan Zukić
-     4  Fernando Perez-Garcia
-     4  Ted Chen
-     3  Hans Johnson
-     2  Adam Rankin
-     2  Mohamed Moselhy
-     1  Andrey Fedorov
-     1  Cory Quammen
-     1  Davide Punzo
-     1  Gregory C. Sharp
-     1  Hina Shah
-     1  Hollister Herhold
-     1  Kyle Sunderland
-     1  Laura Pascal
-     1  Longquan Chen
-     1  Mathias Neugebauer
-     1  Max Smolens
-     1  Michael Schumaker
-     1  Sam Horvath
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.8.0..v4.10.0
+     435  Jean-Christophe Fillion-Robin
+     234  Andras Lasso
+      63  Csaba Pinter
+      33  Steve Pieper
+      27  Isaiah Norton
+      14  Pablo Hernandez-Cerdan
+      12  Alexis Girault
+      10  Johan Andruejol
+       8  Dženan Zukić
+       4  Fernando Perez-Garcia
+       4  Ted Chen
+       3  Andrey Fedorov
+       3  Hans Johnson
+       2  Adam Rankin
+       2  Cory Quammen
+       2  Davide Punzo
+       2  Gregory C. Sharp
+       2  Mohamed Moselhy
+       2  Sam Horvath
+       1  Christian Herz
+       1  Hina Shah
+       1  Hollister Herhold
+       1  Jared Vicory
+       1  Kyle Sunderland
+       1  Laura Pascal
+       1  Longquan Chen
+       1  Mathias Neugebauer
+       1  Max Smolens
+       1  Michael Onken
+       1  Michael Schumaker
+       1  Pierre Assemat
+       1  Torquil Macdonald Sørensen
   ```
 
 * Impact
@@ -348,12 +385,12 @@ _This is the last Slicer release created from sources managed using Subversion (
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v4.6.0..v4.8.0
-     353  Andras Lasso
-     351  Jean-Christophe Fillion-Robin
-     145  Csaba Pinter
-      42  Steve Pieper
-      28  Max Smolens
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.6.0..v4.8.0
+     358  Jean-Christophe Fillion-Robin
+     355  Andras Lasso
+     146  Csaba Pinter
+      43  Steve Pieper
+      31  Max Smolens
       18  Isaiah Norton
       15  Alexis Girault
       13  Johan Andruejol
@@ -362,25 +399,29 @@ _This is the last Slicer release created from sources managed using Subversion (
        5  Andrey Fedorov
        5  Hans Johnson
        4  Davide Punzo
+       4  Hina Shah
+       4  Jean-Baptiste VIMORT
        3  Adam Rankin
        3  Bradley Lowekamp
        3  Francois Budin
-       3  Jean-Baptiste VIMORT
+       3  Julien Finet
        3  Kevin Mader
        2  Andrew Beers
-       2  Hina Shah
-       2  Julien Finet
+       2  Dženan Zukić
+       2  Mayeul Chassagnard
        2  Nicole Aucoin
        2  Sam Horvath
+       1  "T.J. Corona"
+       1  Andriy Fedorov
        1  Beatriz Paniagua
        1  Christian Bauer
-       1  Dženan Zukić
        1  Fernando Perez-Garcia
+       1  Franklin King
        1  Joshy Cyriac
        1  Junichi Tokuda
+       1  Ken Martin
        1  Kyle Sunderland
        1  Matt McCormick
-       1  Mayeul Chassagnard
        1  Michael Schwier
        1  Robert Pollak
        1  Samuel Gerber
@@ -429,25 +470,26 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v4.5.0-1..v4.6.0
-     241  Jean-Christophe Fillion-Robin
-     197  Andras Lasso
-      50  Csaba Pinter
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.5.0-1..v4.6.0
+     259  Jean-Christophe Fillion-Robin
+     199  Andras Lasso
+      51  Csaba Pinter
       37  Isaiah Norton
       33  Max Smolens
-      18  Johan Andruejol
+      19  Johan Andruejol
       15  Steve Pieper
+      14  Matt McCormick
       14  Nicole Aucoin
-      13  Matt McCormick
+      12  Davide Punzo
+      11  Alexis Girault
       11  Fedorov
-      10  Alexis Girault
        9  Christian Herz
-       8  Davide Punzo
-       8  Francois Budin
+       9  Francois Budin
        6  Alex Yarmarkovich
        4  Andrey Fedorov
        3  Jean-Baptiste VIMORT
        3  Sankhesh Jhaveri
+       2  Adam Rankin
        2  Junichi Tokuda
        2  Sumedha Singla
        2  Thomas Greer
@@ -458,6 +500,7 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
        1  Hillary Lia
        1  Jorge Onieva
        1  Kyle Sunderland
+       1  Lucas Gandel
        1  Tim Thirion
        1  leochan2009
   ```
@@ -482,25 +525,25 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v4.4.0..v4.5.0-1
-     503  Jean-Christophe Fillion-Robin
-     110  Andras Lasso
-      78  Nicole Aucoin
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.4.0..v4.5.0-1
+     517  Jean-Christophe Fillion-Robin
+     111  Andras Lasso
+      79  Nicole Aucoin
       54  Csaba Pinter
       35  Steve Pieper
-      27  Alex Yarmarkovich
+      29  Alex Yarmarkovich
       27  Fedorov
-      25  Max Smolens
-      17  Hans Johnson
-      10  Alexis Girault
+      26  Max Smolens
+      20  Hans Johnson
+      11  Alexis Girault
       10  Bradley Lowekamp
-       7  Davide Punzo
-       6  Francois Budin
+       8  Davide Punzo
+       8  Francois Budin
+       8  Sergey Aleshin
+       6  Johan Andruejol
        6  Robin Weiss
-       6  Sergey Aleshin
        5  Adam Rankin
        5  Alireza Mehrtash
-       5  Johan Andruejol
        3  Andrey Fedorov
        3  Matt McCormick
        2  Fan Zhang
@@ -538,31 +581,33 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v4.3.0..v4.4.0
-     547  Jean-Christophe Fillion-Robin
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.3.0..v4.4.0
+     565  Jean-Christophe Fillion-Robin
      163  Matthew Woehlke
-      86  Nicole Aucoin
-      75  Andras Lasso
+      87  Nicole Aucoin
+      77  Andras Lasso
       67  Julien Finet
-      65  Steve Pieper
+      67  Steve Pieper
       38  Csaba Pinter
       34  Alex Yarmarkovich
       24  Kilian Pohl
-      19  Bradley Lowekamp
+      22  Bradley Lowekamp
       17  Fedorov
-      14  Hans Johnson
+      16  Hans Johnson
       11  Alireza Mehrtash
       11  Andrey Fedorov
-      10  Junichi Tokuda
+      11  Junichi Tokuda
+       5  Dženan Zukić
        4  Isaiah Norton
        4  Kevin Wang
-       3  Dženan Zukić
        3  Francois Budin
        3  Jim Miller
        2  Bill Lorensen
        2  Eric Larson
        2  Matt McCormick
        2  Yuzheng Zhou
+       1  Andinet Enquobahrie
+       1  Andriy Fedorov
        1  Christopher Mullins
        1  Chrystel Juan
        1  David Stoup
@@ -571,10 +616,14 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
        1  Felix Veysseyre
        1  Franklin King
        1  Gib Bogle
+       1  James Cook
        1  Jamie Snape
        1  Kent Williams
        1  Laurent Chauvin
        1  Linus Sherrill
+       1  Peter Savadjiev
+       1  Sonia Pujol
+       1  Wang, Kevin"
   ```
 
 * Impact
@@ -620,33 +669,36 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
 * Contributors
 
   ```bash
-  $ git shortlog -s -n v4.2.0..v4.3.0
-     340  Jean-Christophe Fillion-Robin
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v4.2.0..v4.3.0
+     344  Jean-Christophe Fillion-Robin
      156  Steve Pieper
-     144  Julien Finet
+     148  Julien Finet
       74  Alex Yarmarkovich
       74  Nicole Aucoin
       37  Fedorov
       31  Hans Johnson
-      21  Matt McCormick
+      22  Matt McCormick
       19  Johan Andruejol
       16  Demian Wassermann
+      12  Jim Miller
       12  Sankhesh Jhaveri
-      11  Jim Miller
       11  Kilian Pohl
       10  Bradley Lowekamp
+       8  Chrystel Juan
        6  Yuzheng Zhou
+       5  Isaiah Norton
        4  Bill Lorensen
        4  Christopher Mullins
        4  Junichi Tokuda
        4  Laurent Chauvin
-       3  Isaiah Norton
+       3  Marine Clogenson
        2  Andras Lasso
        2  Andrey Fedorov
-       2  Chrystel Juan
        2  Stephen Aylward
        2  Yi Gao
+       1  Adam Rankin
        1  Alireza Mehrtash
+       1  Csaba Pinter
        1  Daniel Haehn
        1  Dirk Padfield
        1  Guillaume Sala
@@ -657,6 +709,7 @@ See http://slicer-devel.65872.n3.nabble.com/Patch-release-4-6-2-Re-Patch-release
        1  Matthew Bowman
        1  Nicholas Herlambang
        1  Ricardo Ortiz
+       1  Wendy Plesniak
   ```
 
 * Impact
