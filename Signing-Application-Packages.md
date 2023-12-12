@@ -15,6 +15,8 @@ _The steps described below are expected to be performed by a [@kitware](https://
 * SSH to `your.name@sign-srv-mac.kitware.com`.
 
   _To request an account, email _Kitware Sysadmin_ cc'ing _Jean-Christophe Fillion-Robin_ and _Sam Horvath_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
+  
+  _Once the account is created, log in through the console using RealVNC for full initialization and ensure the home directory created._
 
 * Download signing scripts:
 
@@ -38,6 +40,20 @@ _The steps described below are expected to be performed by a [@kitware](https://
   curl -L# $download_url -O -J
   ```
 
+* Verify the downloaded package:
+
+  _Replace `X.Y.Z` with the expected version._
+
+  ```bash
+  PACKAGE_NAME=Slicer
+  PACKAGE_VERSION=X.Y.Z
+
+  cd ~/tmp
+  shasum -a 512 ./${PACKAGE_NAME}-${PACKAGE_VERSION}-macosx-amd64.dmg
+  ```
+
+  _:warning: The computed checksum should match the one specified in the download URL._
+
 * Run signing script:
 
   _Replace `X.Y.Z` with the expected version._
@@ -57,34 +73,23 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
 ### Notarization Initial Setup
 
-_The following steps are expected to be performed by a [@kitware](https://github.com/Kitware) employee on a macOS workstation._
-
 * Generate an app-specific password
   * Your Apple ID needs to be associated with Kitware's provider.
   * Email _Kitware Sysadmin_ cc'ing _Jean-Christophe Fillion-Robin_ and _Sam Horvath_ using the subject `Add <Your Name> to Kitware's Apple Team` and providing your Apple ID.
   * Visit <https://appleid.apple.com/account/manage> to generate an app-specific password.
-  * Enter the name, e.g. `altool-notarize`.
+  * Enter the name, e.g. `notarytool-credentials`.
 
-* Then on your macOS workstation:
-  * Open _Keychain Access_, use the `+` at the top to add a new entry to the "login" keychain.
-  * Enter the name again as the _Keychain Item Name_, e.g. `altool-notarize`.
-  * Enter your Apple ID email address as the account name (for human reference?).
-  * Enter the password provided by _appleid.apple.com_ as the password.
-  * Reference the password on the altool command line as `-p @keychain:altool-notarize`.
-
-* Install `xcnotary`. See https://github.com/akeru-inc/xcnotary
-
-  ```bash
-  brew install akeru-inc/tap/xcnotary
-  ```
+* Installing `xcnotary` is **not** needed anymore. See https://github.com/akeru-inc/xcnotary/issues/22#issuecomment-1179170957
 
 ### Notarization
 
-_The following steps are expected to be performed by a [@kitware](https://github.com/Kitware) employee on a macOS workstation and requires to be connected to the internal network._
+_The following steps are expected to be performed by a [@kitware](https://github.com/Kitware) employee and require to be connected to the internal network._
 
-* Copy the **signed** package from `sign-srv-mac.kitware.com` to your workstation using `scp`
+* SSH to `your.name@sign-srv-mac.kitware.com`.
 
-* Unlock the keychain
+  _Instructions for creating an account are documented in the [Code Signing](#code-signing) section._
+
+* Unlock the keychain:
 
   ```bash
   security unlock-keychain "$HOME/Library/Keychains/login.keychain"
@@ -92,33 +97,35 @@ _The following steps are expected to be performed by a [@kitware](https://github
 
   _Source: <https://docs.j7k6.org/osx-keychain-unlock-commandline/>_
 
-* Verify
 
-  ```bash
-  PACKAGE_NAME=Slicer
-  PACKAGE_VERSION=X.Y.Z
+* Store the notarization credentials in the keychain:
 
-  hdiutil attach ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg
+  ```
+  apple_id_email=<your-apple-id>
+  team_id=<your-team-id> # "W38PE5Y733" is kitware team ID
 
-  xcnotary precheck ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg
+  keychain_profile=notarytool-credentials
+
+  xcrun notarytool store-credentials "$keychain_profile" --apple-id "$apple_id_email" --team-id "$team_id"
   ```
 
-  ```bash
-  hdiutil detach /Volumes/$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64/
-  ```
+  _The requested password corresponds to the application specific one created above in the [Notarization Initial Setup](#notarization-initial-setup)._
 
 * Notarize
 
   ```bash
-  appleid=<your-apple-id>
+  apple_id_email=<your-apple-id>
+  team_id=<your-team-id> # "W38PE5Y733" is kitware team ID
 
   PACKAGE_NAME=Slicer
   PACKAGE_VERSION=X.Y.Z
 
-  xcnotary notarize ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg -d "$appleid" -k altool-notarize
+  keychain_profile=notarytool-credentials
+
+  xcrun notarytool submit ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg --keychain-profile "$keychain_profile" --wait
   ```
 
-  _The `-k altool-notarize` argument references the app-specific password in your keychain._
+  _The `--keychain-profile "$keychain_profile"` argument references the app-specific password stored in your keychain using `notarytool store-credentials`._
 
 ### Notarization Troubleshoot
 
@@ -182,6 +189,8 @@ Depending on the environment in which code signing is being performed, it may be
 ### Acknowledgments and History
 
 * 2023
+
+  * Updated the `Notarization` section to use Kitware macOS signing server instead of developer workstation.
 
   * Added `Code Signing Details` section adapted from `Prerequisites` section originally written by Max Smolens and referenced below. 
 
