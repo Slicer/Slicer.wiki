@@ -1,7 +1,10 @@
+This document outlines the code signing and notarization process for Slicer on [macOS](#macOS) and [Windows](#Windows) platforms.
 
 ## macOS
 
-The [Gatekeeper][gatekeeper] feature in macOS helps protect against malicious software. If a user runs an application downloaded from the internet, Gatekeeper verifies the application's digital signature as well as its notarization status and displays a warning if verification fails. Reasons verification might fail include the app having been tampered with, or the app not having been signed & notarized at all.
+The [Gatekeeper][gatekeeper] feature in macOS helps protect against malicious software. If a user runs an application downloaded from the internet, Gatekeeper verifies the application's digital signature as well as its notarization status and displays a warning if the verification fails. Reasons verification might fail include the app having been tampered with, or the app not having been signed & notarized at all.
+
+The following steps guide the code signing and notarization process for macOS:
 
 [gatekeeper]: https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web
 
@@ -13,31 +16,37 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
   _To request an account, email _Kitware Sysadmin_ cc'ing _Jean-Christophe Fillion-Robin_ and _Sam Horvath_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
 
-* Download signing scripts
+* Download signing scripts:
 
   ```bash
   mkdir -p ~/tmp
   cd ~/tmp
+
   if [[ ! -e slicer-macos-codesign-scripts ]]; then
     git clone https://github.com/KitwareMedical/slicer-macos-codesign-scripts
   fi
   ```
 
-* Download the unsigned package specifying the URL reported on [CDash](https://slicer.cdash.org/index.php?project=SlicerStable) after clicking on the :package: icon.
+* Download the unsigned package:
 
-  For example:
+  _Set the `download_url` variable specifying the URL reported on [CDash](https://slicer.cdash.org/index.php?project=SlicerStable) after clicking on the :package: icon._
 
   ```bash
   download_url=https://slicer-packages.kitware.com/api/v1/file/hashsum/SHA512/17bb74c8fbad8ca11ad47b7209de5349c6561b8712e8161a8800bed045d0c6e821bb18f3ae4a019cf0ce02b5595b12b9d23dc8909ee5043e875731b3d5b985b8/download
+
+  cd ~/tmp
   curl -L# $download_url -O -J
   ```
 
-* Run signing script replacing `X.Y.Z` with the expected value.
+* Run signing script:
+
+  _Replace `X.Y.Z` with the expected version._
 
   ```bash
   PACKAGE_NAME=Slicer
   PACKAGE_VERSION=X.Y.Z
   PACKAGE_IDENTIFIER=org.slicer.slicer
+
   cd ~/tmp
   ./slicer-macos-codesign-scripts/sign.bash \
     ${PACKAGE_IDENTIFIER} ${PACKAGE_VERSION} \
@@ -46,7 +55,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
     ./${PACKAGE_NAME}-${PACKAGE_VERSION}-macosx-amd64.dmg
   ```
 
-### Notarization Initial Setup 
+### Notarization Initial Setup
 
 _The following steps are expected to be performed by a [@kitware](https://github.com/Kitware) employee on a macOS workstation._
 
@@ -174,13 +183,13 @@ Depending on the environment in which code signing is being performed, it may be
 
 * 2023
 
-  * Add `Code Signing Details` section adapted from `Prerequisites` section originally written by Max Smolens and referenced below. 
+  * Added `Code Signing Details` section adapted from `Prerequisites` section originally written by Max Smolens and referenced below. 
 
 * 2022
 
   * Renamed `macos-codesign-scripts` to `slicer-macos-codesign-scripts`
 
-  * The `macos-codesign-scripts` repository was transferred from the `jcfr` GitHub user to the `KitwareMedical` GitHub organization.
+  * Transferred `macos-codesign-scripts` repository from `jcfr` GitHub user to `KitwareMedical` GitHub organization.
 
   * Jean-Christophe Fillion-Robin updated entitlements to support installing Slicer extensions or python packages providing unsigned libraries. See [Slicer#6065](https://github.com/Slicer/Slicer/issues/6065#issuecomment-1132504575)
 
@@ -188,7 +197,7 @@ Depending on the environment in which code signing is being performed, it may be
 
 * 2018: Jean-Christophe Fillion-Robin created `https://github.com/jcfr/macos-codesign-scripts` adapted from an original script contributed by Chuck Atkins.
 
-* 2016: Max Smolens created the page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing](https://web.archive.org/web/20210117191150/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing).
+* 2016: Max Smolens created the original page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing](https://web.archive.org/web/20210117191150/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Mac_OS_X_Code_Signing).
 
 ## Windows
 
@@ -222,4 +231,4 @@ Then, with recent version of Slicer, the use of `/f "C:\path\to\cert.pfx" /p <pa
 
 * 2019: Windows signing semi-automated through private upload on `https://data.kitware.com`
 
-* 2016: Max Smolens created the page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing](https://web.archive.org/web/20211127050601/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing).
+* 2016: Max Smolens created the original page [https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing](https://web.archive.org/web/20211127050601/https://www.slicer.org/wiki/Documentation/Nightly/Developers/Windows_Code_Signing).
