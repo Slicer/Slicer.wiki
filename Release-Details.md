@@ -1,5 +1,20 @@
 # Slicer 5.6
 
+## Slicer 5.6.1
+* Date: 2023/12/12
+* [117ce5ff6942bfd76680e073d1e179213fa68d9f](https://github.com/Slicer/Slicer/commit/117ce5ff6942bfd76680e073d1e179213fa68d9f), [v5.6.1](https://github.com/Slicer/Slicer/tree/v5.6.1)
+* Computed revision: 32438
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.6.0..v5.6.1
+      41  Jean-Christophe Fillion-Robin
+       6  Lee Newberg
+       4  Andras Lasso
+       1  Papa ndiaye
+  ```
+
 ## Slicer 5.6.0
 
 * Date: 2023/11/26
