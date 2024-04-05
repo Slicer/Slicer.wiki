@@ -4,7 +4,7 @@
 
 * Date: 2024/04/05
 * [f10cd8c229b50e4d96e55743385f17482214433a](https://github.com/Slicer/Slicer/commit/f10cd8c229b50e4d96e55743385f17482214433a), [v5.6.2](https://github.com/Slicer/Slicer/tree/v5.6.2)
-* Computed revision: 32447
+* Computed revision: 32448
 
 * Contributors
 
