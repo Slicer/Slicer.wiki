@@ -288,8 +288,11 @@ _The steps described below applies to both releases and patch releases and are e
   REVISION=<revision>
   echo "REVISION is ${REVISION}"
 
+  REVISION_DATE=YYYY-MM-DD
+  echo "REVISION_DATE is ${REVISION_DATE}"
+
   cd /tmp/SlicerDeveloperToolsForExtensions
-  sed -i "/^      # NEXT RELEASE REVISION/i \ \ \ \ \ \ '${X}.${Y}.${Z}': '${REVISION}'," ExtensionStats/ExtensionStats.py
+  sed -i "/^      # NEXT RELEASE REVISION/i \ \ \ \ \ \ '${X}.${Y}.${Z}': ['${REVISION}', '${REVISION_DATE}']," ExtensionStats/ExtensionStats.py
   git diff
   ```
 
