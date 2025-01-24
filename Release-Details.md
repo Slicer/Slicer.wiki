@@ -1,3 +1,73 @@
+# Slicer 5.8
+
+## Slicer 5.8.0
+
+* Date: 2025/01/23
+* [d20ee94ceeaf3da1d67042059c6c125c82626005](https://github.com/Slicer/Slicer/commit/d20ee94ceeaf3da1d67042059c6c125c82626005), [v5.8.0](https://github.com/Slicer/Slicer/tree/v5.8.0)
+* Computed revision: 33216
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.6.0..v5.8.0
+   200  Jean-Christophe Fillion-Robin
+   160  Andras Lasso
+   104  dependabot[bot]
+    58  slicer-app[bot]
+    42  Kyle Sunderland
+    35  James Butler
+    17  Davide Punzo
+    14  Lee Newberg
+    12  Steve Pieper
+    11  Csaba Pinter
+     4  Mouhamed DIOP
+     4  Slicer Bot
+     3  Lucas Gandel
+     3  Martin Strunz
+     3  Sankhesh Jhaveri
+     3  snyk-bot
+     2  Andrew Howe
+     2  Dženan Zukić
+     2  Jon Haitz Legarreta Gorroño
+     2  Mauro I. Dominguez
+     2  Mohamed Alalli
+     2  Thibault Pelletier
+     2  cpoette
+     1  Alicia Pose
+     1  Amaia Iribar
+     1  Andrey Fedorov
+     1  Aram
+     1  Aram Harutyunyan
+     1  Claudio Hoffmann
+     1  Felix von Haxthausen
+     1  Fryderyk Kögl
+     1  Gabriel Chartrand
+     1  Hai Minh
+     1  Hannah Morilak
+     1  Harald Scheirich
+     1  Hu Butui
+     1  Jeff Miller
+     1  Johnson Hu
+     1  Laurent Lg
+     1  Mathieu Albi
+     1  Mikhail Polkovnikov
+     1  Milan Parikh
+     1  Monica Garcia-Sevilla
+     1  Mujassim Bhaijamal
+     1  Papa ndiaye
+     1  Rafael Palomar
+     1  Saleem Edah-Tally
+     1  Sam Horvath
+     1  Shai Berger
+     1  Shreeraj Jadhav
+     1  gabuzi
+     1  koegl
+     1  malbi
+     1  muratmaga
+     1  pierre bour
+     1  robertf
+  ```
+
 # Slicer 5.6
 
 ## Slicer 5.6.2
