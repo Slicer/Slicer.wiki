@@ -1,8 +1,27 @@
-_This page provides additional details for completing the steps tracked in the [release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template._
+> [!TIP]
+>
+> This page provides additional details for completing the steps tracked in the
+> [Release](https://github.com/Slicer/Slicer/tree/main/.github/ISSUE_TEMPLATE) issue template.
+>
+> The release process has two phases:
+>
+> 1. **Installers Release** – create tags, create the release folder on
+>    `slicer-packages.kitware.com`, build and publish installers.
+> 2. **Post Release** – sign installers, update metadata, websites, and statistics,
+>    and finalize announcements.
+>
+> Each checklist item in the *Release* issue links to the corresponding section below.
+>
+> This page covers:
+>
+> * **New stable releases** `X.Y.0` (from `main`)
+> * **Patch releases** `X.Y.Z` (from the `X.Y` maintenance branch)
+>
+> Sections that differ between these cases explicitly call it out.
 
 ### Announce release process in progress
 
-In the [Development](https://discourse.slicer.org/c/dev/5) category, create a new topic based on the following template:
+In the [Development](https://discourse.slicer.org/c/dev/5) category, create a new topic based on the following template and add the tag [release-process](https://discourse.slicer.org/tag/release-process):
 
 * Title:
 
@@ -13,9 +32,15 @@ In the [Development](https://discourse.slicer.org/c/dev/5) category, create a ne
 * Content:
 
   ```
-  This evening, regular preview and stable builds of Slicer and associated extensions will be disabled in favor of a new stable release.
+  We’ve temporarily disabled regular Preview and Stable builds of Slicer (and associated extensions) while we prepare the Slicer X.Y Stable release.
 
-  To track the progress, see https://github.com/Slicer/Slicer/issues/1234
+  The Slicer repository will be tagged, and the release process will start shortly afterward.
+
+  <!-- Optionally add details about planned timeline, key changes, or known impacts. -->
+
+  You can track progress in the pinned release issue: https://github.com/Slicer/Slicer/issues/1234
+
+  Thanks for your patience :pray:
   ```
 
 replacing
@@ -23,6 +48,7 @@ replacing
 * `1234` with the pinned release issue
 * `X.Y` with the major and minor version
 
+_Consider reviewing prior annoucements tagged with [release-process](https://discourse.slicer.org/tag/release-process) for examples._
 
 ### Update "Release in progress" post
 
@@ -52,11 +78,30 @@ and uncommenting & updating the `Notes` section.
 
 ### Enable or disable regular nightly builds
 
-On each factory machines, regular nightly builds may be disabled or re-enabled through crontab or task scheduler.
+On each factory machine (maintained by Kitware), regular nightly builds may be disabled or re-enabled via `crontab` or Task Scheduler.
 
 ### `CMakeLists.txt`: Update the Slicer version information for the release
 
-* Checkout the branch
+> [!TIP]
+> Consider keeping a dedicated clone and build tree for each stable line.
+> This makes backporting fixes and preparing patch releases simpler.
+>
+> ```bash
+> git clone https://github.com/Slicer/Slicer Slicer-${X}.${Y}
+> ```
+>
+> Note that stable build is expected to be configured specifying `-DSlicer_RELEASE_TYPE:STRING=Stable`
+
+* Set version variables
+
+  ```bash
+  X=<major-version>
+  Y=<minor-version>
+  Z=<patch-version>
+  echo "X.Y.Z is ${X}.${Y}.${Z}"
+  ```
+
+* Checkout the appropriate branch
 
   ```bash
   git fetch origin
@@ -65,37 +110,41 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   git checkout main
   git reset --hard origin/main
 
-  # for patch release
+  # for patch release (Use the existing stable branch corresponding to `X.Y`)
   git checkout ${X}.${Y}
   git reset --hard origin/${X}.${Y}
   ```
 
 * In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt), update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
 
-* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Stable`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
+* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Stable` so that [`Utilities/Scripts/SlicerWizard/__version__.py`](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py) is updated automatically.
 
-* Set variables:
-  ```bash
-  X=<major-version>
-  Y=<minor-version>
-  Z=<patch-version>
-  echo "X.Y.Z is ${X}.${Y}.${Z}"
-  ```
+  _Reviewing the [history of `__version__.py`](https://github.com/Slicer/Slicer/commits/main/Utilities/Scripts/SlicerWizard/__version__.py)
+ can help confirm the expected changes for a stable or patch release._
 
-* Commit the above changes:
+* Commit the above changes
+
   ```bash
   git add CMakeLists.txt Utilities/Scripts/SlicerWizard/__version__.py
   git commit -m "ENH: Slicer ${X}.${Y}.${Z}"
   ```
 
-* For **patch release**, verify and push the changes:
+  _Reviewing the [history of `CMakeLists.txt`](https://github.com/Slicer/Slicer/commits/main/CMakeLists.txt)
+ can help confirm the expected changes for a stable or patch release._
+
+* For **patch release**, verify and push the changes to the maintenance branch
+
   ```bash
   git push origin "${X}.${Y}"
   ```
 
 ### Tag the repository
 
-* Set variables:
+Before tagging, verify:
+* You are on the expected branch (`main` for `X.Y.0`, `X.Y` for `X.Y.Z`).
+* `CMakeLists.txt` and `__version__.py` match `${X}.${Y}.${Z}`.
+
+*  Set version variables
 
   ```bash
   X=<major-version>
@@ -131,12 +180,19 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
 ### `CMakeLists.txt`: Update the Slicer version information for the development
 
 * In [CMakeLists.txt](https://github.com/Slicer/Slicer/blob/main/CMakeLists.txt)
-  * update at least one these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
+  * update at least one of these variables: `Slicer_VERSION_MAJOR`, `Slicer_VERSION_MINOR`, `Slicer_VERSION_PATCH`
   * update variable `_commit_count_offsets` allocating revisions for patch releases
 
-* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Experimental`. This is required to update [Utilities/Scripts/SlicerWizard/__version__.py](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py).
+  _Reviewing the [history of `CMakeLists.txt`](https://github.com/Slicer/Slicer/commits/main/CMakeLists.txt)
+ can help confirm the expected changes for a stable or patch release._
 
-* Set variables:
+* Re-run CMake with `-DSlicer_RELEASE_TYPE:STRING=Experimental` so that [`Utilities/Scripts/SlicerWizard/__version__.py`](https://github.com/Slicer/Slicer/blob/main/Utilities/Scripts/SlicerWizard/__version__.py) is updated automatically.
+
+  _Reviewing the [history of `__version__.py`](https://github.com/Slicer/Slicer/commits/main/Utilities/Scripts/SlicerWizard/__version__.py)
+ can help confirm the expected changes for a stable or patch release._
+
+* Set version variables
+
   ```bash
   X=<major-version>
   Y=<minor-version>
@@ -144,26 +200,49 @@ On each factory machines, regular nightly builds may be disabled or re-enabled t
   echo "X.Y.Z is ${X}.${Y}.${Z}"
   ```
 
-* Commit the above changes:
+* Commit the above changes
+
   ```bash
   git add CMakeLists.txt Utilities/Scripts/SlicerWizard/__version__.py
   git commit -m "ENH: Begin ${X}.${Y}.${Z} development"
   ```
 
 * Verify and push the changes
+
   ```bash
   git push origin main
   ```
 
 ### Tag and publish SlicerBuildEnvironment docker image
 
-* Tag the docker build environment image. See https://github.com/Slicer/SlicerBuildEnvironment/blob/main/README.rst#maintainers
+* Pull the latest version of the environment, tag and publish
 
-* Keep track of the selected TAG for updating the release scripts.
+  ```bash
+  SLICER_PREVIEW_ENV_NAME=qt5-almalinux8-gcc14
+
+  # pull
+  docker pull slicer/$SLICER_PREVIEW_ENV_NAME:latest
+
+  # tag
+  X=<major-version>
+  Y=<minor-version>
+  SLICER_STABLE_ENV_VERSION=slicer-${X}.${Y}
+  docker tag slicer/$SLICER_PREVIEW_ENV_NAME:latest slicer/$SLICER_PREVIEW_ENV_NAME:$SLICER_STABLE_ENV_VERSION
+
+  # publish
+  docker login
+  docker push slicer/$SLICER_PREVIEW_ENV_NAME:slicer-${X}.${Y}
+  ```
+
+* Update list of supported build environments. See https://github.com/Slicer/SlicerBuildEnvironment#supported-build-environments
+
+* Keep track of `SLICER_STABLE_ENV_VERSION` value for updating the release scripts.
+
+_Alternatively, rebuild the environment with the tag baked in. See https://github.com/Slicer/SlicerBuildEnvironment/blob/main/README.md#maintainers_
 
 ### Create maintenance branch
 
-* Set variables:
+*  Set version variables
 
   ```bash
   X=<major-version>
@@ -186,7 +265,7 @@ See https://github.com/Slicer/DashboardScripts#maintenance-guides
 
 ### Update ExtensionsIndex
 
-* Create branch X.Y based on main:
+* Create branch `X.Y` based on main
 
   ```bash
   DEST_VERSION=X.Y
@@ -307,4 +386,3 @@ _The steps described below applies to both releases and patch releases and are e
 
   See https://github.com/Slicer/Slicer/wiki/Release-Details#slicer-${X}${Y}${Z}"
   ```
-
