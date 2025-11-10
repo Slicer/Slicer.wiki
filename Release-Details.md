@@ -1,3 +1,98 @@
+# Slicer 5.10
+
+## Slicer 5.10.0
+
+* Date: 2025/11/10
+* [a2b6d082be04274a849884fbb1e85634a9df90fb](https://github.com/Slicer/Slicer/commit/a2b6d082be04274a849884fbb1e85634a9df90fb), [v5.10.0](https://github.com/Slicer/Slicer/tree/v5.10.0)
+* Computed revision: 34045
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.8.0..v5.10.0
+   235  Jean-Christophe Fillion-Robin
+   129  Andras Lasso
+    70  James Butler
+    60  dependabot[bot]
+    56  slicer-app[bot]
+    38  Hans Johnson
+    24  Kyle Sunderland
+    16  Alexy Pellegrini
+    15  Dženan Zukić
+    13  Thibault Pelletier
+    12  Csaba Pinter
+    10  Davide Punzo
+     5  Sam Horvath
+     5  Steve Pieper
+     4  Natalie Johnston
+     4  Ruffin White
+     4  Slicer Bot
+     3  Lee Newberg
+     3  Rafael Palomar
+     3  Shelly Belsky
+     3  Shreeraj Jadhav
+     2  Andrey Fedorov
+     2  Ebrahim Ebrahim
+     2  Hai Minh
+     2  Mauro I. Dominguez
+     2  Sadhana Ravikumar
+     2  robertf
+     1  Adam Aji
+     1  Bram
+     1  Copilot
+     1  Deepa Krishnaswamy
+     1  Fryderyk Kögl
+     1  Jon Haitz Legarreta Gorroño
+     1  Julien Finet
+     1  Mathieu Albi
+     1  Matthew
+     1  Mike Bindschadler
+     1  Mouhamed DIOP
+     1  N. Villafruela
+     1  Nathan Bucki
+     1  Pere Ginebra Solanellas
+     1  Peter Kokot
+     1  SET
+     1  Saleem Edah-Tally
+     1  Sebastien Goll
+     1  Shai Berger
+     1  Spiros Tsalikis
+     1  Thibault-Pelletier
+     1  Thomas Kierski
+     1  Tom Osika
+     1  Vasiliy Kovalev
+     1  aymeric
+     1  koegl
+  ```
+  
+  _Output of the `git shortlog` command above has been manually adjusted to account for an invalid `Co-authored-by:` message trailer associated with [Slicer@d9e4eeaa1](https://github.com/Slicer/Slicer/commit/d9e4eeaa1f16d1b0e174153cec8c8fb90b81a1f6)_
+
+# Slicer 5.8
+
+## Slicer 5.8.1
+
+* Date: 2025/03/02
+* [11eaf62e5a70b828021ff8beebbdd14d10d4f51c](https://github.com/Slicer/Slicer/commit/11eaf62e5a70b828021ff8beebbdd14d10d4f51c), [v5.8.1](https://github.com/Slicer/Slicer/tree/v5.8.1)
+* Computed revision: 33241
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.8.0..v5.8.1
+    14  Jean-Christophe Fillion-Robin
+     6  Andras Lasso
+     3  James Butler
+     2  Dženan Zukić
+     2  Sadhana Ravikumar
+     1  Ebrahim Ebrahim
+     1  Jon Haitz Legarreta Gorroño
+     1  Matthew
+     1  Saleem Edah-Tally
+     1  Shelly Belsky
+     1  Slicer Bot
+     1  Steve Pieper
+  ```
+
 # Slicer 5.8
 
 ## Slicer 5.8.1
