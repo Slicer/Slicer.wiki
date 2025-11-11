@@ -4,6 +4,7 @@
 * [[Release Details]]
 * [[Release Process]]
 * [[Signing Application Packages]]
+* [[Generating Release Notes]]
 
 **[[Labs]]**
 
