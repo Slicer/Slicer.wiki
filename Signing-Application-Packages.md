@@ -14,7 +14,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
 * SSH to `your.name@sign-srv-mac.kitware.com`.
 
-  _To request an account, email _Kitware Sysadmin_ cc'ing _Jean-Christophe Fillion-Robin_ and _Sam Horvath_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
+  _To request an account, email _Kitware Sysadmin_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
   
   _Once the account is created, log in through the console using RealVNC for full initialization and ensure the home directory created._
 
