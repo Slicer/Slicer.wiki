@@ -14,7 +14,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
 * SSH to `your.name@sign-srv-mac.kitware.com`.
 
-  _To request an account, email _Kitware Sysadmin_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
+  _To request an account, email _Kitware IT_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Grant access to sign-srv-mac.kitware.com to Your Name`_
   
   _Once the account is created, log in through the console using RealVNC for full initialization and ensure the home directory created._
 
@@ -75,7 +75,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
 * Generate an app-specific password
   * Your Apple ID needs to be associated with Kitware's provider.
-  * Email _Kitware Sysadmin_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Add <Your Name> to Kitware's Apple Team` and providing your Apple ID.
+  * Email _Kitware IT_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Add <Your Name> to Kitware's Apple Team` and providing your Apple ID.
   * Visit <https://appleid.apple.com/account/manage> to generate an app-specific password.
   * Enter the name, e.g. `notarytool-credentials`.
 
