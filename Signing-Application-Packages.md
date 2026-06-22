@@ -75,7 +75,7 @@ _The steps described below are expected to be performed by a [@kitware](https://
 
 * Generate an app-specific password
   * Your Apple ID needs to be associated with Kitware's provider.
-  * Email _Kitware Sysadmin_ cc'ing _Jean-Christophe Fillion-Robin_ and _Sam Horvath_ using the subject `Add <Your Name> to Kitware's Apple Team` and providing your Apple ID.
+  * Email _Kitware Sysadmin_ cc'ing _Sam Horvath_ and _Ebrahim Ebrahim_ using the subject `Add <Your Name> to Kitware's Apple Team` and providing your Apple ID.
   * Visit <https://appleid.apple.com/account/manage> to generate an app-specific password.
   * Enter the name, e.g. `notarytool-credentials`.
 
