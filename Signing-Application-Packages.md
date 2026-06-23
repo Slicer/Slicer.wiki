@@ -127,16 +127,54 @@ _The following steps are expected to be performed by a [@kitware](https://github
 
   _The `--keychain-profile "$keychain_profile"` argument references the app-specific password stored in your keychain using `notarytool store-credentials`._
 
-### Notarization Troubleshoot
+* Staple
 
-If notarization returns `Gateway Timeout` and an email titled `Your Mac software was successfully notarized.` was received,
-manually perform the stapling using:
+  ```bash
+  xcrun stapler staple -v ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg
+  ```
 
-```bash
-xcrun stapler staple -v ./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg
-```
+### Verification
 
-_Source: <https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow#3087720>_
+For the signing of a stable release, it is worth verifying that things will pass the Gatekeeper.
+
+* Check the dmg file
+
+  ```bash
+  DMG="./$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64.dmg"
+  
+  codesign --verify --deep --strict --verbose=2 "$DMG"
+  codesign -dv --verbose=4 "$DMG"
+  xcrun stapler validate -v "$DMG"
+  spctl --assess --type open --context context:primary-signature --verbose=4 "$DMG"
+  ```
+
+* Check the app bundle inside the dmg
+
+  ```bash
+  # Mount the DMG read-only, without opening Finder.
+  hdiutil attach -readonly -nobrowse "$DMG"
+  
+  # Adjust this if needed to the actual /Volumes path printed by hdiutil
+  MOUNT="/Volumes/$PACKAGE_NAME-$PACKAGE_VERSION-macosx-amd64"
+  
+  # Confirm the app is there.
+  ls "$MOUNT"
+  
+  # Point to the app bundle inside the mounted DMG.
+  APP="$MOUNT/Slicer.app"
+  
+  # Verify the app bundle signature
+  codesign --verify --deep --strict --verbose=2 "$APP"
+  
+  # Inspect what identity signed it:
+  codesign -dv --verbose=4 "$APP"
+  
+  # This is the actual Gatekeeper check; if this passes we are good.
+  spctl --assess --type execute --verbose=4 "$APP"
+  
+  # Unmount
+  hdiutil detach "$MOUNT"
+  ```
 
 ### Notarization History and Info
 
