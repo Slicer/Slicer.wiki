@@ -1,3 +1,60 @@
+# Slicer 5.12
+
+## Slicer 5.12.0
+
+* Date: 2026/06/23
+* [a5df71450f1d27d87dc1c513bc25c57c702bf71d](https://github.com/Slicer/Slicer/commit/a5df71450f1d27d87dc1c513bc25c57c702bf71d), [v5.12.0](https://github.com/Slicer/Slicer/tree/v5.12.0)
+* Computed revision: 34621
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.10.0..v5.12.0
+    87  Andras Lasso
+    83  James Butler
+    47  dependabot[bot]
+    41  slicer-app[bot]
+    17  Dženan Zukić
+    15  Andrey Fedorov
+    15  Bernhard Froehler
+    12  Claude Sonnet 4.6
+    11  Ebrahim Ebrahim
+     9  Kyle Sunderland
+     8  Claude Opus 4.6
+     7  Davide Punzo
+     7  Jean-Christophe Fillion-Robin
+     7  Rafael Palomar
+     6  Claude Opus 4.6 (1M context)
+     6  Csaba Pinter
+     6  Hans Johnson
+     4  Hans J. Johnson
+     4  benediktjohannes
+     3  Alex Allphin
+     3  MH
+     3  Sam Horvath
+     3  Slicer Bot
+     2  Mauro I. Dominguez
+     2  Steve Pieper
+     1  Alejandro Rodríguez Moreno
+     1  Alexy Pellegrini
+     1  AlexyPellegrini
+     1  Anthony Lee
+     1  Benedikt Johannes
+     1  Dave Chen
+     1  Dhruvil
+     1  George Liu
+     1  Hu Butui
+     1  Isabel Frolick
+     1  Jon Haitz Legarreta Gorroño
+     1  Lúcio
+     1  Rudi Heitbaum
+     1  Xavier Riobé
+     1  anthonyylee
+     1  mhalle
+     1  ruffsl
+     1  x riobe
+  ```
+
 # Slicer 5.10
 
 ## Slicer 5.10.0
