@@ -2,7 +2,7 @@
 
 ## Slicer 5.12.1
 
-* Date: 2026/06/24
+* Date: 2026/07/09
 * [5f75443d6e4eab9d70b78a788f09369f16b45364](https://github.com/Slicer/Slicer/commit/5f75443d6e4eab9d70b78a788f09369f16b45364), [v5.12.1](https://github.com/Slicer/Slicer/tree/v5.12.1)
 * Computed revision: 34624
 
