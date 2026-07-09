@@ -150,32 +150,6 @@
      1  Steve Pieper
   ```
 
-# Slicer 5.8
-
-## Slicer 5.8.1
-
-* Date: 2025/03/02
-* [11eaf62e5a70b828021ff8beebbdd14d10d4f51c](https://github.com/Slicer/Slicer/commit/11eaf62e5a70b828021ff8beebbdd14d10d4f51c), [v5.8.1](https://github.com/Slicer/Slicer/tree/v5.8.1)
-* Computed revision: 33241
-
-* Contributors
-
-  ```bash
-  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.8.0..v5.8.1
-    14  Jean-Christophe Fillion-Robin
-     6  Andras Lasso
-     3  James Butler
-     2  Dženan Zukić
-     2  Sadhana Ravikumar
-     1  Ebrahim Ebrahim
-     1  Jon Haitz Legarreta Gorroño
-     1  Matthew
-     1  Saleem Edah-Tally
-     1  Shelly Belsky
-     1  Slicer Bot
-     1  Steve Pieper
-  ```
-
 ## Slicer 5.8.0
 
 * Date: 2025/01/23
