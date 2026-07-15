@@ -382,7 +382,7 @@ _The steps described below applies to both releases and patch releases and are e
 
   git add ExtensionStats/ExtensionStats.py
 
-  git commit -m "ExtensionStats: Add Slicer ${X}.${Y}.${Z}"
+  git commit -m "ExtensionStats: Add Slicer ${X}.${Y}.${Z}
 
   See https://github.com/Slicer/Slicer/wiki/Release-Details#slicer-${X}${Y}${Z}"
   ```
