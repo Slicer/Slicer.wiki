@@ -1,5 +1,18 @@
 # Slicer 5.12
 
+## Slicer 5.12.3
+
+* Date: 2026/07/22
+* [9034c71a8fce68ab312458b3d7d16f610562263d](https://github.com/Slicer/Slicer/commit/9034c71a8fce68ab312458b3d7d16f610562263d), [v5.12.3](https://github.com/Slicer/Slicer/tree/v5.12.3)
+* Computed revision: 34627
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.12.2..v5.12.3
+    2  Ebrahim Ebrahim
+  ```
+
 ## Slicer 5.12.2
 
 * Date: 2026/07/15
