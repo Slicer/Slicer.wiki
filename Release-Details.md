@@ -1,5 +1,26 @@
 # Slicer 5.12
 
+## Slicer 5.12.4
+
+* Date: 2026/09/09
+* [4e21c19d8360242d88d6ca2490bf52400441b8e1](https://github.com/Slicer/Slicer/commit/4e21c19d8360242d88d6ca2490bf52400441b8e1), [v5.12.4](https://github.com/Slicer/Slicer/tree/v5.12.4)
+* Computed revision: 34645
+
+* Contributors
+
+  ```bash
+  $ git shortlog --group=author --group=trailer:co-authored-by -s -n v5.12.3..v5.12.4
+
+    11  Andras Lasso
+     2  Ebrahim Ebrahim
+     2  Steve Pieper
+     1  Csaba Pinter
+     1  Kyle Sunderland
+     1  Lúcio
+     1  Natalie Johnston
+     1  Ulysse DURAND
+  ```
+
 ## Slicer 5.12.3
 
 * Date: 2026/07/22
